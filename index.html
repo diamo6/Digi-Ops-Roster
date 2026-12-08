@@ -1,0 +1,2477 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ตารางงาน</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-muted: #f7f8f9;
+      --weekend-bg: #eef2f7;
+      --weekend-border: #d5deea;
+      --weekend-header-bg: #e3eaf4;
+      --weekend-header-text: #2c4a70;
+      --holiday-bg: #fff1f2;
+      --holiday-border: #fda4af;
+      --holiday-text: #be123c;
+      --holiday-tag-bg: #ffe4e6;
+      --text: #17212b;
+      --text-muted: #5d6975;
+      --text-faint: #7a858e;
+      --text-day-muted: #a0a8af;
+      --border: #e2e7eb;
+      --border-input: #cbd5dc;
+      --border-subtle: #edf0f2;
+      --hover: #f0f5f8;
+      --primary: #1769aa;
+      --primary-hover: #12588f;
+      --primary-soft: #eaf3fb;
+      /* Warm tones: Day shifts */
+      --day-shift-bg: #fef3c7;
+      --day-shift-border: #d97706;
+      --day-shift-text: #92400e;
+      --shift-08-bg: #ffedd5;
+      --shift-08-border: #ea580c;
+      --shift-08-text: #9a3412;
+      /* Cool tones: Night shifts */
+      --night-shift-bg: #dbeafe;
+      --night-shift-border: #2563eb;
+      --night-shift-text: #1e40af;
+      --shift-20-bg: #ede9fe;
+      --shift-20-border: #7c3aed;
+      --shift-20-text: #5b21b6;
+      --danger: #c62828;
+      --danger-bg: #fdecec;
+      --danger-border: #f5bcbc;
+      --success-bg: #1e6b3a;
+      --warning-bg: #9a5b00;
+      --shadow: 0 2px 8px #17212b0a;
+      --shadow-lg: 0 12px 32px #17212b24;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0f1720;
+      --surface: #17212b;
+      --surface-muted: #121b24;
+      --weekend-bg: #1c2735;
+      --weekend-border: #314357;
+      --weekend-header-bg: #223042;
+      --weekend-header-text: #93c5fd;
+      --holiday-bg: #351822;
+      --holiday-border: #881337;
+      --holiday-text: #fda4af;
+      --holiday-tag-bg: #4c1d2c;
+      --text: #e6edf3;
+      --text-muted: #9aa7b4;
+      --text-faint: #8492a0;
+      --text-day-muted: #5c6a77;
+      --border: #2a3744;
+      --border-input: #364656;
+      --border-subtle: #24303c;
+      --hover: #21303f;
+      --primary: #3b8fd4;
+      --primary-hover: #2f7ab8;
+      --primary-soft: #1b364d;
+      /* Warm tones: Day shifts */
+      --day-shift-bg: #3b2a10;
+      --day-shift-border: #f59e0b;
+      --day-shift-text: #fde68a;
+      --shift-08-bg: #432114;
+      --shift-08-border: #fb923c;
+      --shift-08-text: #fed7aa;
+      /* Cool tones: Night shifts */
+      --night-shift-bg: #172b4d;
+      --night-shift-border: #60a5fa;
+      --night-shift-text: #bfdbfe;
+      --shift-20-bg: #2b1e4d;
+      --shift-20-border: #a78bfa;
+      --shift-20-text: #ddd6fe;
+      --danger: #ff7b7b;
+      --danger-bg: #3b1c20;
+      --danger-border: #6b2f36;
+      --success-bg: #237a43;
+      --warning-bg: #a86400;
+      --shadow: 0 2px 10px #00000040;
+      --shadow-lg: 0 14px 36px #00000073;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .topbar-actions, .toolbar-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    h1 { margin: 0; font-size: 26px; }
+    h2, h3 { margin-top: 0; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel + .panel { margin-top: 16px; }
+
+    button, input, select {
+      font: inherit;
+      color: var(--text);
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border-input);
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 8px 12px;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    button:hover { background: var(--hover); }
+
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .primary:hover { background: var(--primary-hover); }
+
+    .btn-danger:hover {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 13px;
+    }
+
+    .subbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .subbar .hint { margin: 0; }
+
+    .filter-select {
+      width: auto;
+      min-width: 190px;
+      padding: 7px 10px;
+      font-size: 14px;
+    }
+
+    .monthbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .monthbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .monthbar h2 {
+      margin: 0;
+      font-size: 20px;
+      text-align: center;
+    }
+
+    .calendar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border-left: 3px solid transparent;
+    }
+
+    .legend-swatch.day-shift {
+      background: var(--day-shift-bg);
+      border-left-color: var(--day-shift-border);
+    }
+
+    .legend-swatch.day-shift-08 {
+      background: var(--shift-08-bg);
+      border-left-color: var(--shift-08-border);
+    }
+
+    .legend-swatch.night-shift {
+      background: var(--night-shift-bg);
+      border-left-color: var(--night-shift-border);
+    }
+
+    .legend-swatch.night-shift-20 {
+      background: var(--shift-20-bg);
+      border-left-color: var(--shift-20-border);
+    }
+
+    .legend-swatch.weekend-swatch {
+      background: var(--weekend-bg);
+      border: 1px solid var(--weekend-border);
+    }
+
+    .legend-swatch.holiday-swatch {
+      background: var(--holiday-bg);
+      border: 1px solid var(--holiday-border);
+    }
+
+    .weekdays, .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .weekdays {
+      margin: 14px 0 6px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .weekdays > div {
+      padding: 6px 4px;
+      border-radius: 6px;
+    }
+
+    .weekdays .weekend {
+      background: var(--weekend-header-bg);
+      color: var(--weekend-header-text);
+    }
+
+    .day {
+      height: 122px;
+      padding: 7px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .day.weekend {
+      background: var(--weekend-bg);
+      border-color: var(--weekend-border);
+    }
+
+    .day.holiday {
+      background: var(--holiday-bg);
+      border-color: var(--holiday-border);
+    }
+
+    .day.holiday .daynum {
+      color: var(--holiday-text);
+      font-weight: 700;
+    }
+
+    .day:hover { border-color: var(--primary); }
+    .day.muted { background: var(--surface-muted); color: var(--text-day-muted); border-color: var(--border); }
+    .day.muted.weekend { background: var(--weekend-bg); opacity: 0.72; }
+    .day.muted.holiday { background: var(--holiday-bg); opacity: 0.78; }
+    .day.selected {
+      outline: 2px solid var(--primary);
+      outline-offset: -1px;
+      background: var(--primary-soft);
+    }
+    .day.selected.holiday { background: var(--holiday-bg); }
+
+    .holiday-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--holiday-text);
+      background: var(--holiday-tag-bg);
+      border-radius: 4px;
+      padding: 1px 5px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .holiday-banner {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--holiday-bg);
+      border: 1px solid var(--holiday-border);
+      color: var(--holiday-text);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2px;
+    }
+
+    .daynum { font-size: 13px; font-weight: 500; }
+
+    .day.today .daynum {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .day-count {
+      font-size: 11px;
+      color: var(--text-faint);
+    }
+
+    .event {
+      border-radius: 4px;
+      border-left: 3px solid var(--day-shift-border);
+      background: var(--day-shift-bg);
+      color: var(--day-shift-text);
+      padding: 2px 5px;
+      font-size: 11px;
+      line-height: 1.35;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .event.slot-08 {
+      border-left-color: var(--shift-08-border);
+      background: var(--shift-08-bg);
+      color: var(--shift-08-text);
+    }
+
+    .event.night, .event.slot-19 {
+      border-left-color: var(--night-shift-border);
+      background: var(--night-shift-bg);
+      color: var(--night-shift-text);
+    }
+
+    .event.slot-20 {
+      border-left-color: var(--shift-20-border);
+      background: var(--shift-20-bg);
+      color: var(--shift-20-text);
+    }
+
+    .event-more {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 1px 4px;
+    }
+
+    .calendar-bottom-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .calendar-bottom-grid .panel { margin-top: 0; }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .panel-head h2, .panel-head h3 { margin: 0; font-size: 17px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--day-shift-bg);
+      color: var(--day-shift-text);
+    }
+
+    .badge.slot-08 {
+      background: var(--shift-08-bg);
+      color: var(--shift-08-text);
+    }
+
+    .badge.night, .badge.slot-19 {
+      background: var(--night-shift-bg);
+      color: var(--night-shift-text);
+    }
+
+    .badge.slot-20 {
+      background: var(--shift-20-bg);
+      color: var(--shift-20-text);
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .summary-table th, .summary-table td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+    }
+
+    .summary-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .summary-table td.num, .summary-table th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-table tr:last-child td { border-bottom: 0; }
+
+    .hint { color: var(--text-muted); margin: 6px 0 16px; }
+
+    .manage-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      margin: 10px 0 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border-input);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .slot-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .slot-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 8px;
+      font-size: 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-input);
+      background: var(--surface);
+    }
+
+    .slot-pill.active {
+      background: var(--day-shift-bg);
+      border-color: var(--day-shift-border);
+      color: var(--day-shift-text);
+      font-weight: 600;
+    }
+
+    .slot-pill.slot-08.active {
+      background: var(--shift-08-bg);
+      border-color: var(--shift-08-border);
+      color: var(--shift-08-text);
+    }
+
+    .slot-pill.night.active, .slot-pill.slot-19.active {
+      background: var(--night-shift-bg);
+      border-color: var(--night-shift-border);
+      color: var(--night-shift-text);
+    }
+
+    .slot-pill.slot-20.active {
+      background: var(--shift-20-bg);
+      border-color: var(--shift-20-border);
+      color: var(--shift-20-text);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .actions button { flex: 1; }
+
+    .shift-row, .person-row {
+      border-top: 1px solid var(--border-subtle);
+      padding: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .shift-row:first-child, .person-row:first-child { border-top: 0; }
+
+    .shift-row small {
+      display: block;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .shift-title-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .people-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .people-form input { flex: 1; }
+    .empty { color: var(--text-faint); font-size: 14px; padding: 10px 0; }
+
+    /* Toast & Modal */
+    .toast-container {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 1000;
+      max-width: 340px;
+    }
+
+    .toast {
+      background: var(--text);
+      color: var(--surface);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      box-shadow: var(--shadow-lg);
+      animation: fadeSlide 0.16s ease;
+    }
+
+    .toast.success { background: var(--success-bg); color: #ffffff; }
+    .toast.warning { background: var(--warning-bg); color: #ffffff; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: #00000066;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 900;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .modal-message {
+      margin: 0 0 12px;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 860px) {
+      .calendar-bottom-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .manage-grid { grid-template-columns: 1fr; }
+      .day { height: 84px; padding: 4px; }
+      .event { font-size: 10px; padding: 1px 3px; }
+      .topbar { align-items: flex-start; }
+      .monthbar button { padding: 6px 8px; font-size: 13px; }
+      .wrap { margin-top: 16px; }
+      .slot-pills { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; color: #000000; }
+      .wrap { max-width: none; margin: 0; padding: 0; }
+      .topbar-actions, .subbar, .monthbar-nav, #managePage,
+      #dayDetailAdd, .row-actions, .toast-container, .modal-backdrop {
+        display: none !important;
+      }
+      .panel { box-shadow: none; border-color: #cccccc; break-inside: avoid; }
+      .day { height: auto; min-height: 92px; }
+      .calendar-bottom-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <h1 data-i18n="appTitle">ตารางงาน</h1>
+      <div class="topbar-actions">
+        <button id="backToCalendar" data-i18n="backToCalendar" hidden>← กลับปฏิทิน</button>
+        <button id="exportBtn" type="button" data-i18n="exportBtn">⬇ ส่งออก JSON</button>
+        <button id="importBtn" type="button" data-i18n="importBtn">⬆ นำเข้า JSON</button>
+        <button id="importCsvBtn" type="button" data-i18n="importCsvBtn">📊 นำเข้า CSV</button>
+        <input id="importFileInput" type="file" accept=".json,application/json" hidden>
+        <input id="importCsvInput" type="file" accept=".csv,text/csv,text/plain" hidden>
+        <button id="printBtn" type="button" data-i18n="printBtn">🖨 พิมพ์</button>
+        <button id="langToggle" type="button">🌐 English</button>
+        <button id="themeToggle" type="button">🌙 โหมดมืด</button>
+      </div>
+    </header>
+
+    <!-- หน้าแรก: ปฏิทิน -->
+    <section id="calendarPage">
+      <div class="subbar">
+        <p class="hint" data-i18n="calendarHint">คลิกวันที่เพื่อดูรายละเอียดกะงานด้านล่าง หรือกดปุ่มเพื่อจัดการตารางงาน</p>
+        <div class="toolbar-group">
+          <select id="calendarPersonFilter" class="filter-select" aria-label="Filter by employee"></select>
+          <button class="primary" id="openManage" data-i18n="openManage">＋ เพิ่มตารางงาน</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="monthbar">
+          <div class="monthbar-nav">
+            <button id="prevMonth" data-i18n="prevMonth">← ก่อนหน้า</button>
+            <button id="todayBtn" data-i18n="todayBtn">วันนี้</button>
+          </div>
+          <h2 id="monthTitle"></h2>
+          <div class="monthbar-nav">
+            <button id="nextMonth" data-i18n="nextMonth">ถัดไป →</button>
+          </div>
+        </div>
+
+        <div class="calendar-meta">
+          <div class="legend">
+            <span class="legend-item">
+              <span class="legend-swatch day-shift"></span>
+              <span data-i18n="legendDay07">☀️ กะเช้า 07:00</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch day-shift-08"></span>
+              <span data-i18n="legendDay08">☀️ กะเช้า 08:00</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch night-shift"></span>
+              <span data-i18n="legendNight19">🌙 กะดึก 19:00</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch night-shift-20"></span>
+              <span data-i18n="legendNight20">🌙 กะดึก 20:00</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch weekend-swatch"></span>
+              <span data-i18n="legendWeekend">เสาร์–อาทิตย์</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch holiday-swatch"></span>
+              <span data-i18n="legendHoliday">วันหยุดนักขัตฤกษ์</span>
+            </span>
+          </div>
+          <span id="monthShiftCount"></span>
+        </div>
+
+        <div class="weekdays" id="weekdays"></div>
+        <div class="calendar" id="calendar"></div>
+      </div>
+
+      <div class="calendar-bottom-grid">
+        <section class="panel" id="dayDetailPanel">
+          <div class="panel-head">
+            <h2 id="dayDetailTitle"></h2>
+            <button class="primary btn-sm" id="dayDetailAdd" type="button" data-i18n="addForSelectedDay">＋ เพิ่มกะวันนี้</button>
+          </div>
+          <div id="dayDetailList"></div>
+        </section>
+
+        <section class="panel" id="summaryPanel">
+          <div class="panel-head">
+            <h2 data-i18n="monthlySummaryTitle">สรุปกะงานประจำเดือน</h2>
+          </div>
+          <div id="monthlySummary"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- หน้าจัดการตารางงานและรายชื่อ -->
+    <section id="managePage" hidden>
+      <p class="hint" data-i18n="manageHint">เพิ่มหรือแก้ไขกะงานและรายชื่อพนักงาน</p>
+
+      <div class="manage-grid">
+        <section class="panel">
+          <h2 id="formTitle">เพิ่มตารางงาน</h2>
+
+          <form id="shiftForm">
+            <input type="hidden" id="shiftId">
+
+            <label for="shiftDate" data-i18n="startDateLabel">วันที่เริ่ม</label>
+            <input id="shiftDate" type="date" required>
+
+            <label for="shiftEndDate" data-i18n="endDateLabel">วันที่สิ้นสุด</label>
+            <input id="shiftEndDate" type="date" required>
+
+            <label for="personSelect" data-i18n="personLabel">รายชื่อ</label>
+            <select id="personSelect" required></select>
+
+            <label data-i18n="timeSlotLabel">เวลาเข้างาน–เลิกงาน</label>
+            <input type="hidden" id="timeSlot" required>
+            <div class="slot-pills" id="slotPills"></div>
+
+            <div class="actions">
+              <button class="primary" type="submit" id="saveShift">บันทึกตารางงาน</button>
+              <button type="button" id="cancelEdit" data-i18n="cancel" hidden>ยกเลิก</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2 data-i18n="addPeopleTitle">เพิ่มรายชื่อ</h2>
+
+          <form id="personForm" class="people-form">
+            <input id="newPersonName" data-i18n-placeholder="personNamePlaceholder" placeholder="ชื่อพนักงาน" required>
+            <button class="primary" type="submit" data-i18n="addPersonBtn">เพิ่มชื่อ</button>
+          </form>
+
+          <div id="peopleList"></div>
+        </section>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 data-i18n="allShiftsTitle">รายการตารางงานทั้งหมด</h2>
+          <div class="toolbar-group">
+            <select id="shiftListMonthFilter" class="filter-select" aria-label="Filter shifts by month">
+              <option value="month" data-i18n="filterThisMonth">เฉพาะเดือนที่ดู</option>
+              <option value="all" data-i18n="filterAllMonths">ทุกเดือน</option>
+            </select>
+            <select id="shiftListPersonFilter" class="filter-select" aria-label="Filter shifts by employee"></select>
+          </div>
+        </div>
+        <div id="shiftList"></div>
+      </section>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="appModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle"></h3>
+      <p class="modal-message" id="modalMessage"></p>
+      <input id="modalInput" hidden>
+      <div class="modal-actions">
+        <button type="button" id="modalCancel"></button>
+        <button type="button" id="modalConfirm" class="primary"></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "simple-work-calendar-v1";
+    const SEEDED_PEOPLE_KEY = "simple-work-calendar-default-people-v1";
+    const LANG_STORAGE_KEY = "simple-work-calendar-lang";
+    const THEME_STORAGE_KEY = "simple-work-calendar-theme";
+    const MAX_CELL_EVENTS = 3;
+    const today = new Date();
+
+    const TIME_SLOTS = [
+      { id: "07:00|19:00", start: "07:00", end: "19:00", night: false, styleClass: "slot-07" },
+      { id: "08:00|20:00", start: "08:00", end: "20:00", night: false, styleClass: "slot-08" },
+      { id: "19:00|07:00", start: "19:00", end: "07:00", night: true, styleClass: "slot-19" },
+      { id: "20:00|08:00", start: "20:00", end: "08:00", night: true, styleClass: "slot-20" }
+    ];
+
+    // วันหยุดราชการและวันหยุดสถาบันการเงินของประเทศไทย (อ้างอิงประกาศทางการ ปี 2569–2570)
+    const THAI_PUBLIC_HOLIDAYS = {
+      // 2026 (พ.ศ. 2569)
+      "2026-01-01": { th: "วันขึ้นปีใหม่", en: "New Year's Day" },
+      "2026-01-02": { th: "วันหยุดพิเศษ (ปีใหม่)", en: "Special New Year Holiday" },
+      "2026-03-03": { th: "วันมาฆบูชา", en: "Makha Bucha Day" },
+      "2026-04-06": { th: "วันจักรี", en: "Chakri Memorial Day" },
+      "2026-04-13": { th: "วันสงกรานต์", en: "Songkran Festival" },
+      "2026-04-14": { th: "วันสงกรานต์", en: "Songkran Festival" },
+      "2026-04-15": { th: "วันสงกรานต์", en: "Songkran Festival" },
+      "2026-05-01": { th: "วันแรงงานแห่งชาติ", en: "National Labour Day" },
+      "2026-05-04": { th: "วันฉัตรมงคล", en: "Coronation Day" },
+      "2026-05-31": { th: "วันวิสาขบูชา", en: "Visakha Bucha Day" },
+      "2026-06-01": { th: "ชดเชยวันวิสาขบูชา", en: "Sub. Visakha Bucha Day" },
+      "2026-06-03": { th: "วันเฉลิมฯ พระราชินี", en: "H.M. Queen's Birthday" },
+      "2026-07-28": { th: "วันเฉลิมฯ ร.10", en: "H.M. King's Birthday" },
+      "2026-07-29": { th: "วันอาสาฬหบูชา", en: "Asarnha Bucha Day" },
+      "2026-08-12": { th: "วันแม่แห่งชาติ", en: "Mother's Day" },
+      "2026-10-13": { th: "วันนวมินทรมหาราช", en: "King Bhumibol Memorial Day" },
+      "2026-10-23": { th: "วันปิยมหาราช", en: "Chulalongkorn Day" },
+      "2026-12-05": { th: "วันชาติ / วันพ่อแห่งชาติ", en: "National & Father's Day" },
+      "2026-12-07": { th: "ชดเชยวันพ่อแห่งชาติ", en: "Sub. Father's Day" },
+      "2026-12-10": { th: "วันรัฐธรรมนูญ", en: "Constitution Day" },
+      "2026-12-16": { th: "วันหยุดพิเศษ (พระราชพิธีฯ)", en: "Special Royal Ceremony Holiday" },
+      "2026-12-31": { th: "วันสิ้นปี", en: "New Year's Eve" },
+      // 2027 (พ.ศ. 2570)
+      "2027-01-01": { th: "วันขึ้นปีใหม่", en: "New Year's Day" },
+      "2027-02-21": { th: "วันมาฆบูชา", en: "Makha Bucha Day" },
+      "2027-02-22": { th: "ชดเชยวันมาฆบูชา", en: "Sub. Makha Bucha Day" },
+      "2027-04-06": { th: "วันจักรี", en: "Chakri Memorial Day" },
+      "2027-04-13": { th: "วันสงกรานต์", en: "Songkran Festival" },
+      "2027-04-14": { th: "วันสงกรานต์", en: "Songkran Festival" },
+      "2027-04-15": { th: "วันสงกรานต์", en: "Songkran Festival" },
+      "2027-05-01": { th: "วันแรงงานแห่งชาติ", en: "National Labour Day" },
+      "2027-05-03": { th: "ชดเชยวันแรงงานแห่งชาติ", en: "Sub. National Labour Day" },
+      "2027-05-04": { th: "วันฉัตรมงคล", en: "Coronation Day" },
+      "2027-05-20": { th: "วันวิสาขบูชา", en: "Visakha Bucha Day" },
+      "2027-06-03": { th: "วันเฉลิมฯ พระราชินี", en: "H.M. Queen's Birthday" },
+      "2027-07-18": { th: "วันอาสาฬหบูชา", en: "Asarnha Bucha Day" },
+      "2027-07-19": { th: "ชดเชยวันอาสาฬหบูชา", en: "Sub. Asarnha Bucha Day" },
+      "2027-07-28": { th: "วันเฉลิมฯ ร.10", en: "H.M. King's Birthday" },
+      "2027-08-12": { th: "วันแม่แห่งชาติ", en: "Mother's Day" },
+      "2027-10-13": { th: "วันนวมินทรมหาราช", en: "King Bhumibol Memorial Day" },
+      "2027-10-23": { th: "วันปิยมหาราช", en: "Chulalongkorn Day" },
+      "2027-10-25": { th: "ชดเชยวันปิยมหาราช", en: "Sub. Chulalongkorn Day" },
+      "2027-12-05": { th: "วันชาติ / วันพ่อแห่งชาติ", en: "National & Father's Day" },
+      "2027-12-06": { th: "ชดเชยวันพ่อแห่งชาติ", en: "Sub. Father's Day" },
+      "2027-12-10": { th: "วันรัฐธรรมนูญ", en: "Constitution Day" },
+      "2027-12-31": { th: "วันสิ้นปี", en: "New Year's Eve" }
+    };
+
+    const DEFAULT_PEOPLE = [
+      { id: "emp-dodo", name: "Apisith Kogram (Dodo)" },
+      { id: "emp-mink", name: "Thanachot Phuttiwarakul (Mink)" },
+      { id: "emp-yok", name: "Sasiwan Laohapornsvan (Yok)" },
+      { id: "emp-milk", name: "Prapatsorn Sodjaimai (Milk)" },
+      { id: "emp-khing", name: "Phanuwat keawon (Khing)" },
+      { id: "emp-min", name: "Pipatpong Srisara (Min)" },
+      { id: "emp-bo", name: "Tinapat Sangdang (Bo)" },
+      { id: "emp-pick", name: "Phanuphong Lachantha (Pick)" },
+      { id: "emp-nack", name: "Supaporn Khumsombat (Nack)" },
+      { id: "emp-tan", name: "Phudtan Sodsai (Tan)" }
+    ];
+
+    const TRANSLATIONS = {
+      th: {
+        locale: "th-TH",
+        appTitle: "ตารางงาน",
+        backToCalendar: "← กลับปฏิทิน",
+        exportBtn: "⬇ ส่งออก JSON",
+        importBtn: "⬆ นำเข้า JSON",
+        importCsvBtn: "📊 นำเข้า CSV",
+        printBtn: "🖨 พิมพ์",
+        calendarHint: "คลิกวันที่เพื่อดูรายละเอียดกะงานด้านล่าง หรือกดปุ่มเพื่อจัดการตารางงาน",
+        openManage: "＋ เพิ่มตารางงาน",
+        prevMonth: "← ก่อนหน้า",
+        todayBtn: "วันนี้",
+        nextMonth: "ถัดไป →",
+        legendDay07: "☀️ กะเช้า 07:00",
+        legendDay08: "☀️ กะเช้า 08:00",
+        legendNight19: "🌙 กะดึก 19:00",
+        legendNight20: "🌙 กะดึก 20:00",
+        legendWeekend: "เสาร์–อาทิตย์",
+        legendHoliday: "วันหยุดนักขัตฤกษ์",
+        holidayBannerPrefix: "🎌 วันหยุดนักขัตฤกษ์:",
+        weekdays: ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."],
+        allEmployeesFilter: "พนักงานทุกคน",
+        filterThisMonth: "เฉพาะเดือนที่ดู",
+        filterAllMonths: "ทุกเดือน",
+        monthTotalShifts: count => `เดือนนี้ทั้งหมด ${count} กะ`,
+        moreShifts: count => `+${count} เพิ่มเติม`,
+        dayDetailTitle: label => `รายละเอียดวันที่ ${label}`,
+        addForSelectedDay: "＋ เพิ่มกะวันนี้",
+        noShiftsOnDay: "ไม่มีตารางงานในวันนี้",
+        monthlySummaryTitle: "สรุปกะงานประจำเดือน",
+        summaryEmployee: "พนักงาน",
+        summaryDay: "เช้า",
+        summaryNight: "ดึก",
+        summaryTotal: "รวม",
+        summaryHours: "ชั่วโมง",
+        noSummaryData: "ยังไม่มีข้อมูลกะงานในเดือนนี้",
+        manageHint: "เพิ่มหรือแก้ไขกะงานและรายชื่อพนักงาน",
+        addShiftTitle: "เพิ่มตารางงาน",
+        editShiftTitle: "แก้ไขตารางงาน",
+        startDateLabel: "วันที่เริ่ม",
+        endDateLabel: "วันที่สิ้นสุด",
+        personLabel: "รายชื่อ",
+        timeSlotLabel: "เวลาเข้างาน–เลิกงาน",
+        saveShift: "บันทึกตารางงาน",
+        saveChanges: "บันทึกการแก้ไข",
+        cancel: "ยกเลิก",
+        confirm: "ตกลง",
+        addPeopleTitle: "เพิ่มรายชื่อ",
+        personNamePlaceholder: "ชื่อพนักงาน",
+        addPersonBtn: "เพิ่มชื่อ",
+        allShiftsTitle: "รายการตารางงาน",
+        selectPerson: "เลือกรายชื่อ",
+        addPersonFirst: "เพิ่มรายชื่อก่อน",
+        unknownPerson: "ไม่พบรายชื่อ",
+        renameBtn: "แก้ชื่อ",
+        deleteBtn: "ลบ",
+        editBtn: "แก้ไข",
+        emptyPeople: "ยังไม่มีรายชื่อ",
+        emptyShifts: "ยังไม่มีตารางงาน",
+        langToggle: "🌐 English",
+        darkModeBtn: "🌙 โหมดมืด",
+        lightModeBtn: "☀️ โหมดสว่าง",
+        dayShiftTag: "☀️ กะเช้า",
+        nightShiftTag: "🌙 กะดึก",
+        alertTitle: "แจ้งเตือน",
+        alertMissingFields: "กรุณากรอกวันที่ รายชื่อ และเลือกช่วงเวลา",
+        alertInvalidRange: "วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่ม",
+        alertNotFound: "ไม่พบรายการที่ต้องการแก้ไข",
+        alertDuplicateShift: "มีตารางงานนี้อยู่แล้ว",
+        confirmTitle: "ยืนยันการทำรายการ",
+        conflictTitle: "พบกะงานทับซ้อน / เวลาพักน้อย",
+        conflictSaveBtn: "บันทึกต่อไป",
+        conflictSameDay: (name, date, slot) => `• ${date}: ${name} มีกะอื่นอยู่แล้ว (${slot})`,
+        conflictRest: (name, date, prevDate) => `• ${date}: ${name} เพิ่งเลิกกะดึกของวันที่ ${prevDate} (พักไม่ถึง 12 ชม.)`,
+        promptRenameTitle: "แก้ไขชื่อพนักงาน",
+        promptRenameMsg: "ระบุชื่อใหม่สำหรับพนักงานคนนี้",
+        confirmDeletePerson: name => `ลบรายชื่อ "${name}" และตารางงานของชื่อนี้ทั้งหมดหรือไม่?`,
+        confirmDeleteShift: "ต้องการลบตารางงานนี้หรือไม่?",
+        confirmImportMsg: (peopleCount, shiftCount) =>
+          `พบพนักงาน ${peopleCount} คน และกะงาน ${shiftCount} รายการ\nต้องการแทนที่ข้อมูลปัจจุบันทั้งหมดหรือไม่?`,
+        importInvalidFile: "ไฟล์ JSON ไม่ถูกต้อง หรือโครงสร้างข้อมูลไม่ครบ",
+        importCsvInvalid: "ไม่พบคอลัมน์วันที่หรือข้อมูลกะงานที่รองรับในไฟล์ CSV",
+        confirmImportCsvMsg: (newShifts, skippedShifts, newPeople, rangeText) =>
+          `ช่วงวันที่: ${rangeText}\nเพิ่มกะงานใหม่ ${newShifts} รายการ (ข้ามที่ซ้ำ ${skippedShifts} รายการ)` +
+          (newPeople > 0 ? `\nและเพิ่มพนักงานใหม่ ${newPeople} คน` : "") +
+          "\nต้องการนำเข้าข้อมูลนี้หรือไม่?",
+        toastSaved: "บันทึกตารางงานแล้ว",
+        toastUpdated: "อัปเดตตารางงานแล้ว",
+        toastDeletedShift: "ลบตารางงานแล้ว",
+        toastAddedPerson: "เพิ่มรายชื่อแล้ว",
+        toastDuplicatePerson: "มีรายชื่อนี้อยู่แล้ว",
+        toastRenamedPerson: "เปลี่ยนชื่อแล้ว",
+        toastDeletedPerson: "ลบรายชื่อแล้ว",
+        toastExported: "ส่งออกไฟล์ข้อมูลแล้ว",
+        toastImported: "นำเข้าข้อมูลสำเร็จ",
+        toastImportedCsv: count => `นำเข้ากะงานจาก CSV เพิ่ม ${count} รายการแล้ว`
+      },
+      en: {
+        locale: "en-US",
+        appTitle: "Work Schedule",
+        backToCalendar: "← Back to Calendar",
+        exportBtn: "⬇ Export JSON",
+        importBtn: "⬆ Import JSON",
+        importCsvBtn: "📊 Import CSV",
+        printBtn: "🖨 Print",
+        calendarHint: "Click any date to inspect shifts below, or open management.",
+        openManage: "＋ Add Shift",
+        prevMonth: "← Prev",
+        todayBtn: "Today",
+        nextMonth: "Next →",
+        legendDay07: "☀️ Day 07:00",
+        legendDay08: "☀️ Day 08:00",
+        legendNight19: "🌙 Night 19:00",
+        legendNight20: "🌙 Night 20:00",
+        legendWeekend: "Weekend",
+        legendHoliday: "Public Holiday",
+        holidayBannerPrefix: "🎌 Public Holiday:",
+        weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+        allEmployeesFilter: "All employees",
+        filterThisMonth: "Selected month",
+        filterAllMonths: "All months",
+        monthTotalShifts: count => `${count} shifts this month`,
+        moreShifts: count => `+${count} more`,
+        dayDetailTitle: label => `Shifts on ${label}`,
+        addForSelectedDay: "＋ Add Shift Today",
+        noShiftsOnDay: "No shifts scheduled for this day",
+        monthlySummaryTitle: "Monthly Shift Summary",
+        summaryEmployee: "Employee",
+        summaryDay: "Day",
+        summaryNight: "Night",
+        summaryTotal: "Total",
+        summaryHours: "Hours",
+        noSummaryData: "No shifts in this month yet",
+        manageHint: "Add or edit shifts and employee names.",
+        addShiftTitle: "Add Shift",
+        editShiftTitle: "Edit Shift",
+        startDateLabel: "Start Date",
+        endDateLabel: "End Date",
+        personLabel: "Employee",
+        timeSlotLabel: "Shift Time",
+        saveShift: "Save Shift",
+        saveChanges: "Save Changes",
+        cancel: "Cancel",
+        confirm: "Confirm",
+        addPeopleTitle: "Add Employee",
+        personNamePlaceholder: "Employee name",
+        addPersonBtn: "Add",
+        allShiftsTitle: "Shifts List",
+        selectPerson: "Select employee",
+        addPersonFirst: "Add an employee first",
+        unknownPerson: "Unknown",
+        renameBtn: "Rename",
+        deleteBtn: "Delete",
+        editBtn: "Edit",
+        emptyPeople: "No employees yet",
+        emptyShifts: "No shifts yet",
+        langToggle: "🌐 ไทย",
+        darkModeBtn: "🌙 Dark",
+        lightModeBtn: "☀️ Light",
+        dayShiftTag: "☀️ Day",
+        nightShiftTag: "🌙 Night",
+        alertTitle: "Notice",
+        alertMissingFields: "Please fill in dates, employee, and time slot.",
+        alertInvalidRange: "End date cannot be earlier than start date.",
+        alertNotFound: "Shift not found for editing.",
+        alertDuplicateShift: "This exact shift already exists.",
+        confirmTitle: "Confirm Action",
+        conflictTitle: "Shift Overlap / Short Rest Warning",
+        conflictSaveBtn: "Save Anyway",
+        conflictSameDay: (name, date, slot) => `• ${date}: ${name} already has a shift (${slot})`,
+        conflictRest: (name, date, prevDate) => `• ${date}: ${name} ends a night shift from ${prevDate} (< 12h rest)`,
+        promptRenameTitle: "Rename Employee",
+        promptRenameMsg: "Enter a new name for this employee",
+        confirmDeletePerson: name => `Delete "${name}" and all of their shifts?`,
+        confirmDeleteShift: "Delete this shift?",
+        confirmImportMsg: (peopleCount, shiftCount) =>
+          `Found ${peopleCount} employees and ${shiftCount} shifts.\nReplace all current data?`,
+        importInvalidFile: "Invalid JSON file or missing people/shifts arrays",
+        importCsvInvalid: "No valid date columns or shift entries found in this CSV file",
+        confirmImportCsvMsg: (newShifts, skippedShifts, newPeople, rangeText) =>
+          `Date range: ${rangeText}\nAdd ${newShifts} new shifts (${skippedShifts} duplicates skipped)` +
+          (newPeople > 0 ? `\nAdd ${newPeople} new employees` : "") +
+          "\nProceed with CSV import?",
+        toastSaved: "Shift saved",
+        toastUpdated: "Shift updated",
+        toastDeletedShift: "Shift deleted",
+        toastAddedPerson: "Employee added",
+        toastDuplicatePerson: "Employee already exists",
+        toastRenamedPerson: "Employee renamed",
+        toastDeletedPerson: "Employee deleted",
+        toastExported: "Schedule exported",
+        toastImported: "Schedule imported",
+        toastImportedCsv: count => `Imported ${count} shifts from CSV`
+      }
+    };
+
+    let currentLang = localStorage.getItem(LANG_STORAGE_KEY) === "en" ? "en" : "th";
+    let currentTheme = localStorage.getItem(THEME_STORAGE_KEY) === "dark" ? "dark" : "light";
+
+    function t(key) {
+      return TRANSLATIONS[currentLang][key];
+    }
+
+    function dateKey(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function shiftDateKey(key, deltaDays) {
+      const d = new Date(key + "T00:00:00");
+      d.setDate(d.getDate() + deltaDays);
+      return dateKey(d);
+    }
+
+    function makeId() {
+      return crypto.randomUUID
+        ? crypto.randomUUID()
+        : String(Date.now() + Math.random());
+    }
+
+    function loadData() {
+      let loaded = { people: [], shifts: [] };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.people) && Array.isArray(saved.shifts)) {
+          loaded = saved;
+        }
+      } catch (_) {}
+
+      if (!localStorage.getItem(SEEDED_PEOPLE_KEY)) {
+        const existingNames = new Set(loaded.people.map(p => String(p.name || "").trim().toLowerCase()));
+        const existingIds = new Set(loaded.people.map(p => p.id));
+
+        DEFAULT_PEOPLE.forEach(person => {
+          if (!existingIds.has(person.id) && !existingNames.has(person.name.toLowerCase())) {
+            loaded.people.push({ ...person });
+          }
+        });
+
+        localStorage.setItem(SEEDED_PEOPLE_KEY, "1");
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(loaded));
+      }
+
+      return loaded;
+    }
+
+    let data = loadData();
+    let selectedDate = dateKey(today);
+    let shownMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    let calendarFilterPersonId = "";
+    let shiftListFilterPersonId = "";
+    let shiftListMonthMode = "month";
+
+    const $ = id => document.getElementById(id);
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[character]));
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function findPerson(personId) {
+      return data.people.find(item => item.id === personId) || null;
+    }
+
+    function getFullPersonName(person) {
+      return person ? person.name : t("unknownPerson");
+    }
+
+    function getCalendarPersonName(person) {
+      if (!person) return t("unknownPerson");
+      const match = person.name.match(/\(([^)]+)\)/);
+      return (match && match[1].trim()) || person.name;
+    }
+
+    function isNightShift(shift) {
+      const hour = Number(String(shift.start || "0").split(":")[0]);
+      return hour >= 18 || shift.end < shift.start;
+    }
+
+    function getShiftStyleClass(shift) {
+      const matched = TIME_SLOTS.find(slot => slot.start === shift.start);
+      if (matched) return matched.styleClass;
+      return isNightShift(shift) ? "night" : "";
+    }
+
+    function getHolidayLabel(key) {
+      const entry = THAI_PUBLIC_HOLIDAYS[key];
+      return entry ? entry[currentLang] : "";
+    }
+
+    function getShiftHours(shift) {
+      const [sh, sm] = String(shift.start || "0:0").split(":").map(Number);
+      const [eh, em] = String(shift.end || "0:0").split(":").map(Number);
+      let mins = (eh * 60 + em) - (sh * 60 + sm);
+      if (mins <= 0) mins += 24 * 60;
+      return mins / 60;
+    }
+
+    function getTimeLabel(shift) {
+      return `${shift.start}–${shift.end}`;
+    }
+
+    function dateLabel(key) {
+      return new Date(key + "T00:00:00").toLocaleDateString(t("locale"), {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+    }
+
+    function monthPrefix(date) {
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function hasExactShift(date, personId, start, end, excludeId = "") {
+      return data.shifts.some(shift =>
+        shift.id !== excludeId &&
+        shift.date === date &&
+        shift.personId === personId &&
+        shift.start === start &&
+        shift.end === end
+      );
+    }
+
+    function findScheduleConflicts(dates, personId, start, end, excludeId = "") {
+      const personName = getCalendarPersonName(findPerson(personId));
+      const newIsNight = isNightShift({ start, end });
+      const warnings = [];
+
+      dates.forEach(date => {
+        const sameDayOther = data.shifts.find(shift =>
+          shift.id !== excludeId &&
+          shift.date === date &&
+          shift.personId === personId &&
+          (shift.start !== start || shift.end !== end)
+        );
+
+        if (sameDayOther) {
+          warnings.push(t("conflictSameDay")(personName, dateLabel(date), getTimeLabel(sameDayOther)));
+        }
+
+        if (!newIsNight) {
+          const prevDate = shiftDateKey(date, -1);
+          const prevNight = data.shifts.find(shift =>
+            shift.id !== excludeId &&
+            shift.date === prevDate &&
+            shift.personId === personId &&
+            isNightShift(shift)
+          );
+
+          if (prevNight) {
+            warnings.push(t("conflictRest")(personName, dateLabel(date), dateLabel(prevDate)));
+          }
+        } else {
+          const nextDate = shiftDateKey(date, 1);
+          const nextDay = data.shifts.find(shift =>
+            shift.id !== excludeId &&
+            shift.date === nextDate &&
+            shift.personId === personId &&
+            !isNightShift(shift)
+          );
+
+          if (nextDay) {
+            warnings.push(t("conflictRest")(personName, dateLabel(nextDate), dateLabel(date)));
+          }
+        }
+      });
+
+      return warnings;
+    }
+
+    function showToast(message, variant = "") {
+      const toast = document.createElement("div");
+      toast.className = `toast ${variant}`.trim();
+      toast.textContent = message;
+      $("toastContainer").appendChild(toast);
+      setTimeout(() => toast.remove(), 2600);
+    }
+
+    function openDialog({
+      title,
+      message,
+      mode = "confirm",
+      defaultValue = "",
+      confirmText = t("confirm"),
+      cancelText = t("cancel"),
+      danger = false
+    }) {
+      return new Promise(resolve => {
+        const modal = $("appModal");
+        const input = $("modalInput");
+        const confirmBtn = $("modalConfirm");
+        const cancelBtn = $("modalCancel");
+
+        $("modalTitle").textContent = title;
+        $("modalMessage").textContent = message;
+        confirmBtn.textContent = confirmText;
+        confirmBtn.className = danger ? "btn-danger" : "primary";
+        cancelBtn.textContent = cancelText;
+        cancelBtn.hidden = mode === "alert";
+
+        if (mode === "prompt") {
+          input.hidden = false;
+          input.value = defaultValue;
+        } else {
+          input.hidden = true;
+          input.value = "";
+        }
+
+        modal.hidden = false;
+
+        if (mode === "prompt") {
+          input.focus();
+          input.select();
+        } else {
+          confirmBtn.focus();
+        }
+
+        const cleanup = result => {
+          modal.hidden = true;
+          confirmBtn.removeEventListener("click", onConfirm);
+          cancelBtn.removeEventListener("click", onCancel);
+          modal.removeEventListener("click", onBackdrop);
+          document.removeEventListener("keydown", onKey);
+          resolve(result);
+        };
+
+        const onConfirm = () => {
+          cleanup(mode === "prompt" ? input.value : true);
+        };
+
+        const onCancel = () => {
+          cleanup(mode === "prompt" ? null : false);
+        };
+
+        const onBackdrop = event => {
+          if (event.target === modal) onCancel();
+        };
+
+        const onKey = event => {
+          if (event.key === "Escape") onCancel();
+          if (event.key === "Enter" && mode === "prompt") {
+            event.preventDefault();
+            onConfirm();
+          }
+        };
+
+        confirmBtn.addEventListener("click", onConfirm);
+        cancelBtn.addEventListener("click", onCancel);
+        modal.addEventListener("click", onBackdrop);
+        document.addEventListener("keydown", onKey);
+      });
+    }
+
+    function renderSlotPills() {
+      const selected = $("timeSlot").value;
+      $("slotPills").innerHTML = TIME_SLOTS.map(slot => {
+        const active = selected === slot.id ? "active" : "";
+        const nightClass = slot.night ? "night" : "";
+        const icon = slot.night ? "🌙" : "☀️";
+        return `
+          <button type="button" class="slot-pill ${slot.styleClass} ${nightClass} ${active}" data-slot="${slot.id}">
+            <span>${icon}</span>
+            <span>${slot.start}–${slot.end}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function populatePersonFilter(selectEl, currentValue) {
+      selectEl.innerHTML = `<option value="">${escapeHtml(t("allEmployeesFilter"))}</option>` +
+        data.people.map(person =>
+          `<option value="${escapeHtml(person.id)}">${escapeHtml(person.name)}</option>`
+        ).join("");
+      selectEl.value = data.people.some(p => p.id === currentValue) ? currentValue : "";
+    }
+
+    function applyTheme() {
+      document.documentElement.dataset.theme = currentTheme;
+      $("themeToggle").textContent = currentTheme === "dark" ? t("lightModeBtn") : t("darkModeBtn");
+    }
+
+    function applyTranslations() {
+      document.documentElement.lang = currentLang;
+      document.title = t("appTitle");
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = t(el.dataset.i18n);
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        el.placeholder = t(el.dataset.i18nPlaceholder);
+      });
+
+      $("weekdays").innerHTML = t("weekdays")
+        .map((day, index) => `<div class="${index === 0 || index === 6 ? "weekend" : ""}">${day}</div>`)
+        .join("");
+
+      $("langToggle").textContent = t("langToggle");
+
+      const isEditing = $("shiftId").value !== "";
+      $("formTitle").textContent = isEditing ? t("editShiftTitle") : t("addShiftTitle");
+      $("saveShift").textContent = isEditing ? t("saveChanges") : t("saveShift");
+
+      applyTheme();
+      renderSlotPills();
+      renderCalendar();
+      if (!$("managePage").hidden) {
+        renderManagePage();
+      }
+    }
+
+    function showPage(page) {
+      const showCalendar = page === "calendar";
+      $("calendarPage").hidden = !showCalendar;
+      $("managePage").hidden = showCalendar;
+      $("backToCalendar").hidden = showCalendar;
+
+      if (showCalendar) {
+        renderCalendar();
+      } else {
+        renderManagePage();
+      }
+    }
+
+    function renderDayDetails() {
+      $("dayDetailTitle").textContent = t("dayDetailTitle")(dateLabel(selectedDate));
+      const holidayName = getHolidayLabel(selectedDate);
+      const holidayBanner = holidayName
+        ? `<div class="holiday-banner">${escapeHtml(t("holidayBannerPrefix"))} ${escapeHtml(holidayName)}</div>`
+        : "";
+
+      const dayShifts = data.shifts
+        .filter(shift => shift.date === selectedDate && (!calendarFilterPersonId || shift.personId === calendarFilterPersonId))
+        .sort((a, b) => a.start.localeCompare(b.start));
+
+      $("dayDetailList").innerHTML = holidayBanner + (dayShifts.length
+        ? dayShifts.map(shift => {
+            const person = findPerson(shift.personId);
+            const night = isNightShift(shift);
+            const styleClass = getShiftStyleClass(shift);
+            return `
+              <div class="shift-row">
+                <div>
+                  <div class="shift-title-line">
+                    <strong>${escapeHtml(getFullPersonName(person))}</strong>
+                    <span class="badge ${styleClass} ${night ? "night" : ""}">${night ? t("nightShiftTag") : t("dayShiftTag")}</span>
+                  </div>
+                  <small>${escapeHtml(getTimeLabel(shift))}</small>
+                </div>
+                <span class="row-actions">
+                  <button type="button" class="btn-sm" data-day-edit="${escapeHtml(shift.id)}">${escapeHtml(t("editBtn"))}</button>
+                  <button type="button" class="btn-sm btn-danger" data-day-delete="${escapeHtml(shift.id)}">${escapeHtml(t("deleteBtn"))}</button>
+                </span>
+              </div>
+            `;
+          }).join("")
+        : `<div class="empty">${escapeHtml(t("noShiftsOnDay"))}</div>`);
+    }
+
+    function renderMonthlySummary(prefix) {
+      const monthShifts = data.shifts.filter(shift =>
+        shift.date.startsWith(prefix) && (!calendarFilterPersonId || shift.personId === calendarFilterPersonId)
+      );
+
+      if (!monthShifts.length) {
+        $("monthlySummary").innerHTML = `<div class="empty">${escapeHtml(t("noSummaryData"))}</div>`;
+        return;
+      }
+
+      const statsByPerson = new Map();
+
+      monthShifts.forEach(shift => {
+        if (!statsByPerson.has(shift.personId)) {
+          statsByPerson.set(shift.personId, { day: 0, night: 0, hours: 0 });
+        }
+        const entry = statsByPerson.get(shift.personId);
+        if (isNightShift(shift)) {
+          entry.night += 1;
+        } else {
+          entry.day += 1;
+        }
+        entry.hours += getShiftHours(shift);
+      });
+
+      const rows = Array.from(statsByPerson.entries())
+        .map(([personId, stats]) => ({
+          name: getCalendarPersonName(findPerson(personId)),
+          day: stats.day,
+          night: stats.night,
+          total: stats.day + stats.night,
+          hours: stats.hours
+        }))
+        .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+
+      $("monthlySummary").innerHTML = `
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>${escapeHtml(t("summaryEmployee"))}</th>
+              <th class="num">${escapeHtml(t("summaryDay"))}</th>
+              <th class="num">${escapeHtml(t("summaryNight"))}</th>
+              <th class="num">${escapeHtml(t("summaryTotal"))}</th>
+              <th class="num">${escapeHtml(t("summaryHours"))}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(row => `
+              <tr>
+                <td>${escapeHtml(row.name)}</td>
+                <td class="num">${row.day}</td>
+                <td class="num">${row.night}</td>
+                <td class="num"><strong>${row.total}</strong></td>
+                <td class="num">${row.hours}h</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderCalendar() {
+      populatePersonFilter($("calendarPersonFilter"), calendarFilterPersonId);
+      calendarFilterPersonId = $("calendarPersonFilter").value;
+
+      $("monthTitle").textContent = shownMonth.toLocaleDateString(t("locale"), {
+        month: "long",
+        year: "numeric"
+      });
+
+      const prefix = monthPrefix(shownMonth);
+      const monthCount = data.shifts.filter(shift =>
+        shift.date.startsWith(prefix) && (!calendarFilterPersonId || shift.personId === calendarFilterPersonId)
+      ).length;
+      $("monthShiftCount").textContent = t("monthTotalShifts")(monthCount);
+
+      const firstDay = new Date(shownMonth.getFullYear(), shownMonth.getMonth(), 1);
+      const startDate = new Date(firstDay);
+      startDate.setDate(firstDay.getDate() - firstDay.getDay());
+      const todayKey = dateKey(today);
+
+      let html = "";
+
+      for (let i = 0; i < 42; i++) {
+        const day = new Date(startDate);
+        day.setDate(startDate.getDate() + i);
+        const key = dateKey(day);
+        const isWeekend = day.getDay() === 0 || day.getDay() === 6;
+        const holidayName = getHolidayLabel(key);
+
+        const classes = [
+          "day",
+          isWeekend ? "weekend" : "",
+          holidayName ? "holiday" : "",
+          day.getMonth() !== shownMonth.getMonth() ? "muted" : "",
+          key === selectedDate ? "selected" : "",
+          key === todayKey ? "today" : ""
+        ].filter(Boolean).join(" ");
+
+        const shifts = data.shifts
+          .filter(shift => shift.date === key && (!calendarFilterPersonId || shift.personId === calendarFilterPersonId))
+          .sort((a, b) => a.start.localeCompare(b.start));
+
+        const maxVisible = holidayName ? Math.max(2, MAX_CELL_EVENTS - 1) : MAX_CELL_EVENTS;
+        const visibleShifts = shifts.slice(0, maxVisible);
+        const hiddenCount = shifts.length - visibleShifts.length;
+
+        const holidayHtml = holidayName
+          ? `<div class="holiday-label" title="${escapeHtml(holidayName)}">🎌 ${escapeHtml(holidayName)}</div>`
+          : "";
+
+        const events = visibleShifts.map(shift => {
+          const person = findPerson(shift.personId);
+          const name = getCalendarPersonName(person);
+          const night = isNightShift(shift);
+          const styleClass = getShiftStyleClass(shift);
+          return `<div class="event ${styleClass} ${night ? "night" : ""}">
+            ${night ? "🌙" : "☀️"} ${escapeHtml(shift.start)} ${escapeHtml(name)}
+          </div>`;
+        }).join("");
+
+        const moreHtml = hiddenCount > 0
+          ? `<div class="event-more">${escapeHtml(t("moreShifts")(hiddenCount))}</div>`
+          : "";
+
+        html += `<div class="${classes}" data-date="${key}">
+          <div class="day-header">
+            <span class="daynum">${day.getDate()}</span>
+            ${shifts.length ? `<span class="day-count">${shifts.length}</span>` : ""}
+          </div>
+          ${holidayHtml}
+          ${events}
+          ${moreHtml}
+        </div>`;
+      }
+
+      $("calendar").innerHTML = html;
+      renderDayDetails();
+      renderMonthlySummary(prefix);
+    }
+
+    function renderManagePage() {
+      const select = $("personSelect");
+      const previousPerson = select.value;
+
+      select.innerHTML = `<option value="">${escapeHtml(t("selectPerson"))}</option>` +
+        data.people.map(person =>
+          `<option value="${escapeHtml(person.id)}">${escapeHtml(person.name)}</option>`
+        ).join("");
+
+      if (data.people.some(person => person.id === previousPerson)) {
+        select.value = previousPerson;
+      }
+
+      if (data.people.length === 0) {
+        select.innerHTML = `<option value="">${escapeHtml(t("addPersonFirst"))}</option>`;
+      }
+
+      $("peopleList").innerHTML = data.people.length
+        ? data.people.map(person => `
+            <div class="person-row">
+              <span>${escapeHtml(person.name)}</span>
+              <span class="row-actions">
+                <button type="button" class="btn-sm" data-rename="${escapeHtml(person.id)}">${escapeHtml(t("renameBtn"))}</button>
+                <button type="button" class="btn-sm btn-danger" data-remove-person="${escapeHtml(person.id)}">${escapeHtml(t("deleteBtn"))}</button>
+              </span>
+            </div>
+          `).join("")
+        : `<div class="empty">${escapeHtml(t("emptyPeople"))}</div>`;
+
+      populatePersonFilter($("shiftListPersonFilter"), shiftListFilterPersonId);
+      shiftListFilterPersonId = $("shiftListPersonFilter").value;
+      $("shiftListMonthFilter").value = shiftListMonthMode;
+
+      const prefix = monthPrefix(shownMonth);
+      const shifts = data.shifts
+        .filter(shift => {
+          const matchesMonth = shiftListMonthMode === "all" || shift.date.startsWith(prefix);
+          const matchesPerson = !shiftListFilterPersonId || shift.personId === shiftListFilterPersonId;
+          return matchesMonth && matchesPerson;
+        })
+        .sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
+
+      $("shiftList").innerHTML = shifts.length
+        ? shifts.map(shift => {
+            const person = findPerson(shift.personId);
+            const night = isNightShift(shift);
+            const styleClass = getShiftStyleClass(shift);
+
+            return `
+              <div class="shift-row">
+                <div>
+                  <div class="shift-title-line">
+                    <strong>${escapeHtml(getFullPersonName(person))}</strong>
+                    <span class="badge ${styleClass} ${night ? "night" : ""}">${night ? t("nightShiftTag") : t("dayShiftTag")}</span>
+                  </div>
+                  <small>${dateLabel(shift.date)} · ${escapeHtml(getTimeLabel(shift))}</small>
+                </div>
+                <span class="row-actions">
+                  <button type="button" class="btn-sm" data-edit="${escapeHtml(shift.id)}">${escapeHtml(t("editBtn"))}</button>
+                  <button type="button" class="btn-sm btn-danger" data-delete="${escapeHtml(shift.id)}">${escapeHtml(t("deleteBtn"))}</button>
+                </span>
+              </div>
+            `;
+          }).join("")
+        : `<div class="empty">${escapeHtml(t("emptyShifts"))}</div>`;
+    }
+
+    function resetShiftForm(targetDate = selectedDate) {
+      $("shiftForm").reset();
+      $("shiftId").value = "";
+      $("timeSlot").value = "";
+      $("shiftDate").value = targetDate;
+      $("shiftEndDate").value = targetDate;
+      $("shiftEndDate").min = targetDate;
+      $("formTitle").textContent = t("addShiftTitle");
+      $("saveShift").textContent = t("saveShift");
+      $("cancelEdit").hidden = true;
+      renderSlotPills();
+    }
+
+    function startEditShift(shiftId) {
+      const shift = data.shifts.find(item => item.id === shiftId);
+      if (!shift) return;
+
+      if ($("managePage").hidden) {
+        showPage("manage");
+      }
+
+      $("shiftId").value = shift.id;
+      $("shiftDate").value = shift.date;
+      $("shiftEndDate").value = shift.date;
+      $("shiftEndDate").min = shift.date;
+      $("personSelect").value = shift.personId;
+      $("timeSlot").value = `${shift.start}|${shift.end}`;
+      $("formTitle").textContent = t("editShiftTitle");
+      $("saveShift").textContent = t("saveChanges");
+      $("cancelEdit").hidden = false;
+      renderSlotPills();
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getDatesInRange(startDate, endDate) {
+      const dates = [];
+      const current = new Date(startDate + "T00:00:00");
+      const last = new Date(endDate + "T00:00:00");
+
+      while (current <= last) {
+        dates.push(dateKey(current));
+        current.setDate(current.getDate() + 1);
+      }
+
+      return dates;
+    }
+
+    function addMissingShifts(dates, personId, start, end) {
+      dates.forEach(date => {
+        if (!hasExactShift(date, personId, start, end)) {
+          data.shifts.push({
+            id: makeId(),
+            date,
+            personId,
+            start,
+            end
+          });
+        }
+      });
+    }
+
+    function parseCsvTable(text) {
+      const cleaned = String(text || "").replace(/^\uFEFF/, "");
+      const rows = [];
+      let row = [];
+      let cell = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < cleaned.length; i++) {
+        const ch = cleaned[i];
+        const next = cleaned[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cell += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cell += ch;
+          }
+        } else if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ",") {
+          row.push(cell.trim());
+          cell = "";
+        } else if (ch === "\r" || ch === "\n") {
+          if (ch === "\r" && next === "\n") i++;
+          row.push(cell.trim());
+          if (row.some(col => col !== "")) rows.push(row);
+          row = [];
+          cell = "";
+        } else {
+          cell += ch;
+        }
+      }
+
+      if (cell !== "" || row.length > 0) {
+        row.push(cell.trim());
+        if (row.some(col => col !== "")) rows.push(row);
+      }
+
+      return rows;
+    }
+
+    function normalizeCsvDate(raw) {
+      const value = String(raw || "").trim();
+      let y, m, d;
+
+      const isoMatch = value.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+      if (isoMatch) {
+        [, y, m, d] = isoMatch.map(Number);
+      } else {
+        const dmyMatch = value.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+        if (!dmyMatch) return null;
+        [, d, m, y] = dmyMatch.map(Number);
+      }
+
+      if (y > 2400) y -= 543;
+      if (m < 1 || m > 12 || d < 1 || d > 31) return null;
+
+      const check = new Date(y, m - 1, d);
+      if (check.getFullYear() !== y || check.getMonth() !== m - 1 || check.getDate() !== d) {
+        return null;
+      }
+
+      return dateKey(check);
+    }
+
+    function parseCsvShiftCode(raw) {
+      const val = String(raw || "").trim();
+      if (!val || /^(-|off|หยุด)$/i.test(val)) return null;
+
+      const hourMatch = val.match(/^0?(\d{1,2})(?:[:.]00)?$/);
+      if (hourMatch) {
+        const startHour = String(Number(hourMatch[1])).padStart(2, "0") + ":00";
+        const matchedSlot = TIME_SLOTS.find(slot => slot.start === startHour);
+        if (matchedSlot) {
+          return { start: matchedSlot.start, end: matchedSlot.end };
+        }
+      }
+
+      const rangeMatch = val.match(/^(\d{1,2})[:.](\d{2})\s*[-–|]\s*(\d{1,2})[:.](\d{2})$/);
+      if (rangeMatch) {
+        const start = `${String(Number(rangeMatch[1])).padStart(2, "0")}:${rangeMatch[2]}`;
+        const end = `${String(Number(rangeMatch[3])).padStart(2, "0")}:${rangeMatch[4]}`;
+        return { start, end };
+      }
+
+      return null;
+    }
+
+    function normalizePersonKey(name) {
+      return String(name || "").trim().replace(/\s+/g, " ").toLowerCase();
+    }
+
+    function resolveOrQueueCsvPerson(rawName, existingPeople, pendingPeople) {
+      const cleanedName = String(rawName || "").trim().replace(/\s+/g, " ");
+      const needle = normalizePersonKey(cleanedName);
+      const all = [...existingPeople, ...pendingPeople];
+      const found = all.find(person => {
+        const full = normalizePersonKey(person.name);
+        const nick = normalizePersonKey(getCalendarPersonName(person));
+        const base = normalizePersonKey(person.name.replace(/\([^)]*\)/g, ""));
+        return full === needle || nick === needle || base === needle;
+      });
+
+      if (found) return found;
+
+      const created = { id: makeId(), name: cleanedName };
+      pendingPeople.push(created);
+      return created;
+    }
+
+    function parseMonthYearToken(raw) {
+      const value = String(raw || "").trim();
+      const months = {
+        jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3,
+        apr: 4, april: 4, may: 5, jun: 6, june: 6, jul: 7, july: 7,
+        aug: 8, august: 8, sep: 9, sept: 9, september: 9,
+        oct: 10, october: 10, nov: 11, november: 11, dec: 12, december: 12
+      };
+
+      const namedMatch = value.match(/^(?:\d{1,2}[-\s/])?([A-Za-z]+)[-\s/](\d{2,4})$/);
+      if (namedMatch) {
+        const m = months[namedMatch[1].toLowerCase()];
+        if (!m) return null;
+        let y = Number(namedMatch[2]);
+        if (y < 100) y += 2000;
+        if (y > 2400) y -= 543;
+        return { year: y, month: m };
+      }
+
+      const iso = normalizeCsvDate(value);
+      if (iso) {
+        const [y, m] = iso.split("-").map(Number);
+        return { year: y, month: m };
+      }
+
+      const ymMatch = value.match(/^(\d{4})[-/](\d{1,2})$/);
+      if (ymMatch) {
+        let y = Number(ymMatch[1]);
+        const m = Number(ymMatch[2]);
+        if (y > 2400) y -= 543;
+        if (m >= 1 && m <= 12) return { year: y, month: m };
+      }
+
+      return null;
+    }
+
+    function queueCsvShift(date, personId, slot, newShifts, state) {
+      if (!slot) return;
+      state.datesSeen.push(date);
+
+      const duplicateInBatch = newShifts.some(s =>
+        s.date === date && s.personId === personId && s.start === slot.start && s.end === slot.end
+      );
+      if (duplicateInBatch || hasExactShift(date, personId, slot.start, slot.end)) {
+        state.skippedCount++;
+        return;
+      }
+
+      newShifts.push({
+        id: makeId(),
+        date,
+        personId,
+        start: slot.start,
+        end: slot.end
+      });
+    }
+
+    function isRosterMonthHeader(row) {
+      const col0 = (row[0] || "").trim().toLowerCase();
+      const col1 = (row[1] || "").trim().toLowerCase();
+      return col0 === "no" && col1.includes("month");
+    }
+
+    function parseRosterCsvBlocks(rows) {
+      const pendingPeople = [];
+      const newShifts = [];
+      const state = { skippedCount: 0, datesSeen: [] };
+      let foundRosterBlock = false;
+
+      for (let i = 0; i < rows.length - 1; i++) {
+        if (!isRosterMonthHeader(rows[i])) continue;
+
+        const monthToken = rows[i].slice(2).find(cell => cell.trim() !== "");
+        const monthInfo = parseMonthYearToken(monthToken);
+        if (!monthInfo) continue;
+
+        const dayRow = rows[i + 1];
+        const dateColumns = [];
+        for (let col = 2; col < dayRow.length; col++) {
+          const dayText = (dayRow[col] || "").trim();
+          if (!/^\d{1,2}$/.test(dayText)) {
+            if (dateColumns.length > 0) break;
+            continue;
+          }
+          const dayNum = Number(dayText);
+          const candidate = new Date(monthInfo.year, monthInfo.month - 1, dayNum);
+          if (
+            candidate.getFullYear() === monthInfo.year &&
+            candidate.getMonth() === monthInfo.month - 1 &&
+            candidate.getDate() === dayNum
+          ) {
+            dateColumns.push({ col, date: dateKey(candidate) });
+          }
+        }
+
+        if (dateColumns.length === 0) continue;
+        foundRosterBlock = true;
+
+        let j = i + 2;
+        for (; j < rows.length; j++) {
+          const r = rows[j];
+          if (isRosterMonthHeader(r)) break;
+
+          const noCol = (r[0] || "").trim();
+          const nameCol = (r[1] || "").trim();
+          if (!/^\d+$/.test(noCol) || !nameCol) continue;
+
+          const person = resolveOrQueueCsvPerson(nameCol, data.people, pendingPeople);
+          dateColumns.forEach(({ col, date }) => {
+            const slot = parseCsvShiftCode(r[col]);
+            queueCsvShift(date, person.id, slot, newShifts, state);
+          });
+        }
+
+        i = j - 1;
+      }
+
+      if (!foundRosterBlock || state.datesSeen.length === 0 && state.skippedCount === 0) {
+        return null;
+      }
+
+      const sortedDates = [...new Set(state.datesSeen)].sort();
+      return {
+        pendingPeople,
+        newShifts,
+        skippedCount: state.skippedCount,
+        firstDate: sortedDates[0] || dateKey(today),
+        lastDate: sortedDates[sortedDates.length - 1] || dateKey(today)
+      };
+    }
+
+    function parseScheduleCsv(text) {
+      const rows = parseCsvTable(text);
+      if (rows.length < 2) return null;
+
+      if (rows.some(isRosterMonthHeader)) {
+        return parseRosterCsvBlocks(rows);
+      }
+
+      const headers = rows[0];
+      const dateColumns = [];
+      for (let col = 1; col < headers.length; col++) {
+        const normalized = normalizeCsvDate(headers[col]);
+        if (normalized) {
+          dateColumns.push({ col, date: normalized });
+        }
+      }
+
+      if (dateColumns.length === 0) return null;
+
+      const dataRows = rows.slice(1).filter(r => (r[0] || "").trim() !== "");
+      if (dataRows.length === 0) return null;
+
+      const pendingPeople = [];
+      const newShifts = [];
+      const state = { skippedCount: 0, datesSeen: [] };
+
+      dataRows.forEach((cols, rowIdx) => {
+        const person = resolveOrQueueCsvPerson(cols[0], data.people, pendingPeople);
+
+        dateColumns.forEach(({ col, date }) => {
+          const rawCell = (cols[col] || "").trim();
+          let codeText = rawCell;
+
+          if (rawCell.includes("|") && !/^\d{1,2}[:.]\d{2}\|\d{1,2}[:.]\d{2}$/.test(rawCell)) {
+            const parts = rawCell.split("|");
+            codeText = (parts[rowIdx] || "").trim();
+          }
+
+          const slot = parseCsvShiftCode(codeText);
+          queueCsvShift(date, person.id, slot, newShifts, state);
+        });
+      });
+
+      const sortedDates = dateColumns.map(c => c.date).sort();
+      return {
+        pendingPeople,
+        newShifts,
+        skippedCount: state.skippedCount,
+        firstDate: sortedDates[0],
+        lastDate: sortedDates[sortedDates.length - 1]
+      };
+    }
+
+    $("langToggle").addEventListener("click", () => {
+      currentLang = currentLang === "th" ? "en" : "th";
+      localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+      applyTranslations();
+    });
+
+    $("themeToggle").addEventListener("click", () => {
+      currentTheme = currentTheme === "dark" ? "light" : "dark";
+      localStorage.setItem(THEME_STORAGE_KEY, currentTheme);
+      applyTheme();
+    });
+
+    $("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `work-schedule-${dateKey(today)}.json`;
+      link.click();
+      URL.revokeObjectURL(url);
+      showToast(t("toastExported"), "success");
+    });
+
+    $("importBtn").addEventListener("click", () => {
+      $("importFileInput").value = "";
+      $("importFileInput").click();
+    });
+
+    $("importCsvBtn").addEventListener("click", () => {
+      $("importCsvInput").value = "";
+      $("importCsvInput").click();
+    });
+
+    $("importCsvInput").addEventListener("change", async event => {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      try {
+        const text = await file.text();
+        const result = parseScheduleCsv(text);
+
+        if (!result || (result.newShifts.length === 0 && result.skippedCount === 0)) {
+          await openDialog({ title: t("alertTitle"), message: t("importCsvInvalid"), mode: "alert" });
+          return;
+        }
+
+        const rangeText = result.firstDate === result.lastDate
+          ? dateLabel(result.firstDate)
+          : `${dateLabel(result.firstDate)} – ${dateLabel(result.lastDate)}`;
+
+        const confirmed = await openDialog({
+          title: t("confirmTitle"),
+          message: t("confirmImportCsvMsg")(
+            result.newShifts.length,
+            result.skippedCount,
+            result.pendingPeople.length,
+            rangeText
+          ),
+          mode: "confirm"
+        });
+
+        if (!confirmed) return;
+
+        data.people.push(...result.pendingPeople);
+        data.shifts.push(...result.newShifts);
+        selectedDate = result.firstDate;
+        shownMonth = new Date(result.firstDate + "T00:00:00");
+        shownMonth.setDate(1);
+
+        localStorage.setItem(SEEDED_PEOPLE_KEY, "1");
+        saveData();
+        renderCalendar();
+        if (!$("managePage").hidden) renderManagePage();
+        showToast(t("toastImportedCsv")(result.newShifts.length), "success");
+      } catch (_) {
+        await openDialog({ title: t("alertTitle"), message: t("importCsvInvalid"), mode: "alert" });
+      }
+    });
+
+    $("importFileInput").addEventListener("change", async event => {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (!parsed || !Array.isArray(parsed.people) || !Array.isArray(parsed.shifts)) {
+          await openDialog({ title: t("alertTitle"), message: t("importInvalidFile"), mode: "alert" });
+          return;
+        }
+
+        const confirmed = await openDialog({
+          title: t("confirmTitle"),
+          message: t("confirmImportMsg")(parsed.people.length, parsed.shifts.length),
+          mode: "confirm"
+        });
+
+        if (!confirmed) return;
+
+        data = { people: parsed.people, shifts: parsed.shifts };
+        localStorage.setItem(SEEDED_PEOPLE_KEY, "1");
+        saveData();
+        renderCalendar();
+        if (!$("managePage").hidden) renderManagePage();
+        showToast(t("toastImported"), "success");
+      } catch (_) {
+        await openDialog({ title: t("alertTitle"), message: t("importInvalidFile"), mode: "alert" });
+      }
+    });
+
+    $("printBtn").addEventListener("click", () => {
+      if ($("calendarPage").hidden) showPage("calendar");
+      window.print();
+    });
+
+    $("openManage").addEventListener("click", () => {
+      resetShiftForm(selectedDate);
+      showPage("manage");
+    });
+
+    $("dayDetailAdd").addEventListener("click", () => {
+      resetShiftForm(selectedDate);
+      showPage("manage");
+    });
+
+    $("backToCalendar").addEventListener("click", () => {
+      showPage("calendar");
+    });
+
+    $("calendarPersonFilter").addEventListener("change", event => {
+      calendarFilterPersonId = event.target.value;
+      renderCalendar();
+    });
+
+    $("shiftListMonthFilter").addEventListener("change", event => {
+      shiftListMonthMode = event.target.value;
+      renderManagePage();
+    });
+
+    $("shiftListPersonFilter").addEventListener("change", event => {
+      shiftListFilterPersonId = event.target.value;
+      renderManagePage();
+    });
+
+    $("calendar").addEventListener("click", event => {
+      const cell = event.target.closest("[data-date]");
+      if (!cell) return;
+
+      selectedDate = cell.dataset.date;
+      const clickedDate = new Date(selectedDate + "T00:00:00");
+      if (clickedDate.getMonth() !== shownMonth.getMonth() || clickedDate.getFullYear() !== shownMonth.getFullYear()) {
+        shownMonth = new Date(clickedDate.getFullYear(), clickedDate.getMonth(), 1);
+      }
+      renderCalendar();
+    });
+
+    $("dayDetailList").addEventListener("click", async event => {
+      const editId = event.target.dataset.dayEdit;
+      const deleteId = event.target.dataset.dayDelete;
+
+      if (editId) {
+        startEditShift(editId);
+      }
+
+      if (deleteId) {
+        const confirmed = await openDialog({
+          title: t("confirmTitle"),
+          message: t("confirmDeleteShift"),
+          danger: true
+        });
+        if (!confirmed) return;
+
+        data.shifts = data.shifts.filter(item => item.id !== deleteId);
+        saveData();
+        renderCalendar();
+        showToast(t("toastDeletedShift"), "success");
+      }
+    });
+
+    $("prevMonth").addEventListener("click", () => {
+      shownMonth.setMonth(shownMonth.getMonth() - 1);
+      renderCalendar();
+    });
+
+    $("nextMonth").addEventListener("click", () => {
+      shownMonth.setMonth(shownMonth.getMonth() + 1);
+      renderCalendar();
+    });
+
+    $("todayBtn").addEventListener("click", () => {
+      selectedDate = dateKey(today);
+      shownMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+      renderCalendar();
+    });
+
+    $("shiftDate").addEventListener("change", () => {
+      $("shiftEndDate").min = $("shiftDate").value;
+
+      if ($("shiftEndDate").value && $("shiftEndDate").value < $("shiftDate").value) {
+        $("shiftEndDate").value = $("shiftDate").value;
+      }
+    });
+
+    $("slotPills").addEventListener("click", event => {
+      const pill = event.target.closest("[data-slot]");
+      if (!pill) return;
+
+      $("timeSlot").value = pill.dataset.slot;
+      renderSlotPills();
+    });
+
+    $("shiftForm").addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const id = $("shiftId").value;
+      const startDate = $("shiftDate").value;
+      const endDate = $("shiftEndDate").value;
+      const personId = $("personSelect").value;
+      const selectedSlot = $("timeSlot").value;
+
+      if (!startDate || !endDate || !personId || !selectedSlot) {
+        await openDialog({ title: t("alertTitle"), message: t("alertMissingFields"), mode: "alert" });
+        return;
+      }
+
+      if (endDate < startDate) {
+        await openDialog({ title: t("alertTitle"), message: t("alertInvalidRange"), mode: "alert" });
+        return;
+      }
+
+      const [start, end] = selectedSlot.split("|");
+      const dates = getDatesInRange(startDate, endDate);
+
+      if (id) {
+        const existing = data.shifts.find(shift => shift.id === id);
+        if (!existing) {
+          await openDialog({ title: t("alertTitle"), message: t("alertNotFound"), mode: "alert" });
+          return;
+        }
+
+        if (hasExactShift(dates[0], personId, start, end, id)) {
+          await openDialog({ title: t("alertTitle"), message: t("alertDuplicateShift"), mode: "alert" });
+          return;
+        }
+      }
+
+      const conflicts = findScheduleConflicts(dates, personId, start, end, id);
+      if (conflicts.length) {
+        const proceed = await openDialog({
+          title: t("conflictTitle"),
+          message: conflicts.slice(0, 6).join("\n"),
+          confirmText: t("conflictSaveBtn")
+        });
+        if (!proceed) return;
+      }
+
+      if (id) {
+        const existing = data.shifts.find(shift => shift.id === id);
+        existing.date = dates[0];
+        existing.personId = personId;
+        existing.start = start;
+        existing.end = end;
+        addMissingShifts(dates.slice(1), personId, start, end);
+        showToast(t("toastUpdated"), "success");
+      } else {
+        addMissingShifts(dates, personId, start, end);
+        showToast(t("toastSaved"), "success");
+      }
+
+      selectedDate = startDate;
+      shownMonth = new Date(startDate + "T00:00:00");
+      shownMonth.setDate(1);
+
+      saveData();
+      resetShiftForm(selectedDate);
+      renderManagePage();
+    });
+
+    $("cancelEdit").addEventListener("click", () => resetShiftForm(selectedDate));
+
+    $("personForm").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const name = $("newPersonName").value.trim();
+      if (!name) return;
+
+      const exists = data.people.some(p => p.name.trim().toLowerCase() === name.toLowerCase());
+      if (exists) {
+        showToast(t("toastDuplicatePerson"), "warning");
+        return;
+      }
+
+      data.people.push({
+        id: makeId(),
+        name
+      });
+
+      $("newPersonName").value = "";
+      saveData();
+      renderManagePage();
+      showToast(t("toastAddedPerson"), "success");
+    });
+
+    $("peopleList").addEventListener("click", async event => {
+      const renameId = event.target.dataset.rename;
+      const removeId = event.target.dataset.removePerson;
+
+      if (renameId) {
+        const person = findPerson(renameId);
+        if (!person) return;
+
+        const newName = await openDialog({
+          title: t("promptRenameTitle"),
+          message: t("promptRenameMsg"),
+          mode: "prompt",
+          defaultValue: person.name
+        });
+
+        if (newName && newName.trim()) {
+          person.name = newName.trim();
+          saveData();
+          renderManagePage();
+          showToast(t("toastRenamedPerson"), "success");
+        }
+      }
+
+      if (removeId) {
+        const person = findPerson(removeId);
+        if (!person) return;
+
+        const confirmed = await openDialog({
+          title: t("confirmTitle"),
+          message: t("confirmDeletePerson")(person.name),
+          danger: true
+        });
+
+        if (!confirmed) return;
+
+        data.people = data.people.filter(item => item.id !== removeId);
+        data.shifts = data.shifts.filter(item => item.personId !== removeId);
+
+        saveData();
+        renderManagePage();
+        showToast(t("toastDeletedPerson"), "success");
+      }
+    });
+
+    $("shiftList").addEventListener("click", async event => {
+      const editId = event.target.dataset.edit;
+      const deleteId = event.target.dataset.delete;
+
+      if (editId) {
+        startEditShift(editId);
+      }
+
+      if (deleteId) {
+        const confirmed = await openDialog({
+          title: t("confirmTitle"),
+          message: t("confirmDeleteShift"),
+          danger: true
+        });
+        if (!confirmed) return;
+
+        data.shifts = data.shifts.filter(item => item.id !== deleteId);
+        saveData();
+        renderManagePage();
+        showToast(t("toastDeletedShift"), "success");
+      }
+    });
+
+    applyTranslations();
+  </script>
+</body>
+</html>
