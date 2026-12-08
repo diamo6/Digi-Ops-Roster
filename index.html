@@ -161,6 +161,67 @@
       gap: 8px;
     }
 
+    .setting-switch {
+      position: relative;
+      display: inline-grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      min-height: 36px;
+      padding: 3px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .setting-switch::before {
+      position: absolute;
+      z-index: -1;
+      inset-block: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+      content: "";
+      transition: transform 150ms var(--ease-out);
+    }
+
+    .setting-switch[data-state="en"]::before,
+    .setting-switch[data-state="dark"]::before { transform: translateX(100%); }
+
+    .setting-switch span {
+      display: grid;
+      min-width: 34px;
+      place-items: center;
+      padding-inline: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .setting-switch[data-state="th"] .switch-th,
+    .setting-switch[data-state="en"] .switch-en,
+    .setting-switch[data-state="light"] .switch-light,
+    .setting-switch[data-state="dark"] .switch-dark { color: var(--text); }
+
+    .setting-switch:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .manage-toolbar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .manage-toolbar .hint { margin: 0 auto 0 0; }
+
     h1 {
       margin: 0;
       font-family: var(--font-display);
@@ -925,19 +986,16 @@
       }
 
       .topbar-actions {
+        justify-content: flex-end;
+      }
+
+      .manage-toolbar {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        width: 100%;
       }
 
-      .topbar-actions button {
-        min-width: 0;
-        min-height: 46px;
-        padding: 8px;
-        white-space: nowrap;
-        line-height: 1.25;
-      }
-
+      .manage-toolbar .hint { grid-column: 1 / -1; margin: 0; }
+      .manage-toolbar button { width: 100%; }
       .subbar {
         align-items: stretch;
         flex-direction: column;
@@ -1089,7 +1147,7 @@
     @media print {
       body { background: oklch(99% 0.003 250); color: oklch(16% 0.01 258); }
       .wrap { max-width: none; margin: 0; padding: 0; }
-      .topbar-actions, .subbar, .monthbar-nav, #managePage,
+      .topbar-actions, .manage-toolbar, .subbar, .monthbar-nav, #managePage,
       #dayDetailAdd, .row-actions, .toast-container, .modal-backdrop {
         display: none !important;
       }
@@ -1106,14 +1164,12 @@
       <h1 data-i18n="appTitle">digi-Ops SHIFT</h1>
       <div class="topbar-actions">
         <button id="backToCalendar" data-i18n="backToCalendar" hidden>← กลับปฏิทิน</button>
-        <button id="exportBtn" type="button" data-i18n="exportBtn">ส่งออก JSON</button>
-        <button id="importBtn" type="button" data-i18n="importBtn">นำเข้าข้อมูล</button>
-        <button id="clearDataBtn" type="button" class="btn-danger" data-i18n="clearDataBtn">ล้างข้อมูลทั้งหมด</button>
-        <input id="importFileInput" type="file" accept=".json,application/json" hidden>
-        <input id="importCsvInput" type="file" accept=".csv,text/csv,text/plain" hidden>
-        <button id="printBtn" type="button" data-i18n="printBtn">พิมพ์</button>
-        <button id="langToggle" type="button">English</button>
-        <button id="themeToggle" type="button">โหมดมืด</button>
+        <button id="langToggle" class="setting-switch" type="button" role="switch" aria-label="Language" aria-checked="false" data-state="th">
+          <span class="switch-th">TH</span><span class="switch-en">EN</span>
+        </button>
+        <button id="themeToggle" class="setting-switch" type="button" role="switch" aria-label="Theme" aria-checked="false" data-state="light">
+          <span class="switch-light" data-i18n="themeLight">สว่าง</span><span class="switch-dark" data-i18n="themeDark">มืด</span>
+        </button>
       </div>
     </header>
 
@@ -1206,7 +1262,15 @@
 
     <!-- หน้าจัดการตารางงานและรายชื่อ -->
     <section id="managePage" hidden>
-      <p class="hint" data-i18n="manageHint">เพิ่มหรือแก้ไขกะงานและรายชื่อพนักงาน</p>
+      <div class="manage-toolbar">
+        <p class="hint" data-i18n="manageHint">เพิ่มหรือแก้ไขกะงานและรายชื่อพนักงาน</p>
+        <button id="exportBtn" type="button" data-i18n="exportBtn">ส่งออก JSON</button>
+        <button id="importBtn" type="button" data-i18n="importBtn">นำเข้าข้อมูล</button>
+        <button id="clearDataBtn" type="button" class="btn-danger" data-i18n="clearDataBtn">ล้างข้อมูลทั้งหมด</button>
+        <button id="printBtn" type="button" data-i18n="printBtn">พิมพ์</button>
+        <input id="importFileInput" type="file" accept=".json,application/json" hidden>
+        <input id="importCsvInput" type="file" accept=".csv,text/csv,text/plain" hidden>
+      </div>
 
       <div class="manage-grid">
         <section class="panel">
@@ -1376,6 +1440,10 @@
       th: {
         locale: "th-TH",
         appTitle: "digi-Ops SHIFT",
+        languageSwitchLabel: "ภาษา",
+        themeSwitchLabel: "ธีมสี",
+        themeLight: "สว่าง",
+        themeDark: "มืด",
         backToCalendar: "← กลับปฏิทิน",
         exportBtn: "ส่งออก JSON",
         importBtn: "นำเข้าข้อมูล",
@@ -1448,9 +1516,6 @@
         editBtn: "แก้ไข",
         emptyPeople: "ยังไม่มีรายชื่อ",
         emptyShifts: "ยังไม่มีตารางงาน",
-        langToggle: "English",
-        darkModeBtn: "โหมดมืด",
-        lightModeBtn: "โหมดสว่าง",
         dayShiftTag: "กะเช้า",
         nightShiftTag: "กะดึก",
         alertTitle: "แจ้งเตือน",
@@ -1471,8 +1536,8 @@
           `พบพนักงาน ${peopleCount} คน และกะงาน ${shiftCount} รายการ\nต้องการแทนที่ข้อมูลปัจจุบันทั้งหมดหรือไม่?`,
         importInvalidFile: "ไฟล์ JSON ไม่ถูกต้อง หรือโครงสร้างข้อมูลไม่ครบ",
         importCsvInvalid: "ไม่พบคอลัมน์วันที่หรือข้อมูลกะงานที่รองรับในไฟล์ CSV",
-        confirmImportCsvMsg: (newShifts, skippedShifts, newPeople, rangeText) =>
-          `ช่วงวันที่: ${rangeText}\nเพิ่มกะงานใหม่ ${newShifts} รายการ (ข้ามที่ซ้ำ ${skippedShifts} รายการ)` +
+        confirmImportCsvMsg: (newShifts, replacedShifts, skippedShifts, newPeople, rangeText) =>
+          `ช่วงวันที่: ${rangeText}\nเพิ่มกะใหม่ ${newShifts} รายการ และแทนที่กะเดิม ${replacedShifts} รายการ (ข้ามข้อมูลซ้ำในไฟล์ ${skippedShifts} รายการ)` +
           (newPeople > 0 ? `\nและเพิ่มพนักงานใหม่ ${newPeople} คน` : "") +
           "\nต้องการนำเข้าข้อมูลนี้หรือไม่?",
         toastSaved: "บันทึกตารางงานแล้ว",
@@ -1484,11 +1549,16 @@
         toastDeletedPerson: "ลบรายชื่อแล้ว",
         toastExported: "ส่งออกไฟล์ข้อมูลแล้ว",
         toastImported: "นำเข้าข้อมูลสำเร็จ",
-        toastImportedCsv: count => `นำเข้ากะงานจาก CSV เพิ่ม ${count} รายการแล้ว`
+        toastImportedCsv: (newShifts, replacedShifts) =>
+          `นำเข้ากะใหม่ ${newShifts} รายการ และแทนที่กะเดิม ${replacedShifts} รายการแล้ว`
       },
       en: {
         locale: "en-US",
         appTitle: "digi-Ops SHIFT",
+        languageSwitchLabel: "Language",
+        themeSwitchLabel: "Color theme",
+        themeLight: "Light",
+        themeDark: "Dark",
         backToCalendar: "← Back to Calendar",
         exportBtn: "Export JSON",
         importBtn: "Import Data",
@@ -1561,9 +1631,6 @@
         editBtn: "Edit",
         emptyPeople: "No employees yet",
         emptyShifts: "No shifts yet",
-        langToggle: "ไทย",
-        darkModeBtn: "Dark",
-        lightModeBtn: "Light",
         dayShiftTag: "Day",
         nightShiftTag: "Night",
         alertTitle: "Notice",
@@ -1584,8 +1651,8 @@
           `Found ${peopleCount} employees and ${shiftCount} shifts.\nReplace all current data?`,
         importInvalidFile: "Invalid JSON file or missing people/shifts arrays",
         importCsvInvalid: "No valid date columns or shift entries found in this CSV file",
-        confirmImportCsvMsg: (newShifts, skippedShifts, newPeople, rangeText) =>
-          `Date range: ${rangeText}\nAdd ${newShifts} new shifts (${skippedShifts} duplicates skipped)` +
+        confirmImportCsvMsg: (newShifts, replacedShifts, skippedShifts, newPeople, rangeText) =>
+          `Date range: ${rangeText}\nAdd ${newShifts} shifts and replace ${replacedShifts} existing shifts (${skippedShifts} duplicate rows in the file skipped)` +
           (newPeople > 0 ? `\nAdd ${newPeople} new employees` : "") +
           "\nProceed with CSV import?",
         toastSaved: "Shift saved",
@@ -1597,7 +1664,8 @@
         toastDeletedPerson: "Employee deleted",
         toastExported: "Schedule exported",
         toastImported: "Schedule imported",
-        toastImportedCsv: count => `Imported ${count} shifts from CSV`
+        toastImportedCsv: (newShifts, replacedShifts) =>
+          `Imported ${newShifts} shifts and replaced ${replacedShifts} existing shifts from CSV`
       }
     };
 
@@ -1960,7 +2028,9 @@
 
     function applyTheme() {
       document.documentElement.dataset.theme = currentTheme;
-      $("themeToggle").textContent = currentTheme === "dark" ? t("lightModeBtn") : t("darkModeBtn");
+      $("themeToggle").dataset.state = currentTheme;
+      $("themeToggle").setAttribute("aria-checked", String(currentTheme === "dark"));
+      $("themeToggle").setAttribute("aria-label", t("themeSwitchLabel"));
     }
 
     function applyTranslations() {
@@ -1979,7 +2049,9 @@
         .map((day, index) => `<div class="${index === 0 || index === 6 ? "weekend" : ""}">${day}</div>`)
         .join("");
 
-      $("langToggle").textContent = t("langToggle");
+      $("langToggle").dataset.state = currentLang;
+      $("langToggle").setAttribute("aria-checked", String(currentLang === "en"));
+      $("langToggle").setAttribute("aria-label", t("languageSwitchLabel"));
 
       const isEditing = $("shiftId").value !== "";
       $("formTitle").textContent = isEditing ? t("editShiftTitle") : t("addShiftTitle");
@@ -2026,8 +2098,8 @@
               <div class="shift-row">
                 <div>
                   <div class="shift-title-line">
-                    <strong>${escapeHtml(getFullPersonName(person))}</strong>
                     <span class="badge ${styleClass} ${night ? "night" : ""}">${night ? t("nightShiftTag") : t("dayShiftTag")}</span>
+                    <strong>${escapeHtml(getFullPersonName(person))}</strong>
                   </div>
                   <small>${escapeHtml(getTimeLabel(shift))}</small>
                 </div>
@@ -2519,14 +2591,29 @@
       return null;
     }
 
+    function csvShiftPersonDateKey(shift) {
+      return JSON.stringify([shift.date, shift.personId]);
+    }
+
+    function countCsvShiftsToReplace(incomingShifts) {
+      const incomingKeys = new Set(incomingShifts.map(csvShiftPersonDateKey));
+      return data.shifts.filter(shift => incomingKeys.has(csvShiftPersonDateKey(shift))).length;
+    }
+
+    function replaceCsvShifts(incomingShifts) {
+      const incomingKeys = new Set(incomingShifts.map(csvShiftPersonDateKey));
+      const keptShifts = data.shifts.filter(shift => !incomingKeys.has(csvShiftPersonDateKey(shift)));
+      const replacedCount = data.shifts.length - keptShifts.length;
+      data.shifts = [...keptShifts, ...incomingShifts];
+      return replacedCount;
+    }
+
     function queueCsvShift(date, personId, slot, newShifts, state) {
       if (!slot) return;
       state.datesSeen.push(date);
 
-      const duplicateInBatch = newShifts.some(s =>
-        s.date === date && s.personId === personId && s.start === slot.start && s.end === slot.end
-      );
-      if (duplicateInBatch || hasExactShift(date, personId, slot.start, slot.end)) {
+      const duplicateInBatch = newShifts.some(s => s.date === date && s.personId === personId);
+      if (duplicateInBatch) {
         state.skippedCount++;
         return;
       }
@@ -2608,6 +2695,7 @@
       return {
         pendingPeople,
         newShifts,
+        replacedCount: countCsvShiftsToReplace(newShifts),
         skippedCount: state.skippedCount,
         firstDate: sortedDates[0] || dateKey(today),
         lastDate: sortedDates[sortedDates.length - 1] || dateKey(today)
@@ -2661,6 +2749,7 @@
       return {
         pendingPeople,
         newShifts,
+        replacedCount: countCsvShiftsToReplace(newShifts),
         skippedCount: state.skippedCount,
         firstDate: sortedDates[0],
         lastDate: sortedDates[sortedDates.length - 1]
@@ -2753,6 +2842,7 @@
           title: t("confirmTitle"),
           message: t("confirmImportCsvMsg")(
             result.newShifts.length,
+            result.replacedCount,
             result.skippedCount,
             result.pendingPeople.length,
             rangeText
@@ -2763,7 +2853,7 @@
         if (!confirmed) return;
 
         data.people.push(...result.pendingPeople);
-        data.shifts.push(...result.newShifts);
+        const replacedCount = replaceCsvShifts(result.newShifts);
         selectedDate = result.firstDate;
         shownMonth = new Date(result.firstDate + "T00:00:00");
         shownMonth.setDate(1);
@@ -2772,7 +2862,7 @@
         saveData();
         renderCalendar();
         if (!$("managePage").hidden) renderManagePage();
-        showToast(t("toastImportedCsv")(result.newShifts.length), "success");
+        showToast(t("toastImportedCsv")(result.newShifts.length, replacedCount), "success");
       } catch (_) {
         await openDialog({ title: t("alertTitle"), message: t("importCsvInvalid"), mode: "alert" });
       }
