@@ -352,11 +352,50 @@
       color: var(--holiday-text);
       background: var(--holiday-tag-bg);
       border-radius: 4px;
-      padding: 1px 5px;
+      padding: 1px 3px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    .day-date-group {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      gap: 3px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .day-date-group .daynum {
+      flex: 0 0 auto;
+    }
+
+    .day-date-group .holiday-label {
+      flex: 1;
+    }
+
+    .important-days-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+
+    .important-day-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--holiday-bg);
+      color: var(--holiday-text);
+      font-size: 13px;
+    }
+
+    .important-day-item time {
+      flex: 0 0 auto;
+      font-weight: 700;
     }
 
     .holiday-banner {
@@ -374,6 +413,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 3px;
       margin-bottom: 2px;
     }
 
@@ -698,6 +738,7 @@
       .manage-grid { grid-template-columns: 1fr; }
       .day { height: 84px; padding: 4px; }
       .event { font-size: 10px; padding: 1px 3px; }
+      .holiday-label { font-size: 8px; }
       .topbar { align-items: flex-start; }
       .monthbar button { padding: 6px 8px; font-size: 13px; }
       .wrap { margin-top: 16px; }
@@ -790,6 +831,13 @@
         <div class="weekdays" id="weekdays"></div>
         <div class="calendar" id="calendar"></div>
       </div>
+
+      <section class="panel" id="importantDaysPanel">
+        <div class="panel-head">
+          <h2 data-i18n="importantDaysTitle">วันสำคัญประจำเดือน</h2>
+        </div>
+        <div class="important-days-list" id="importantDaysList"></div>
+      </section>
 
       <div class="calendar-bottom-grid">
         <section class="panel" id="dayDetailPanel">
@@ -949,6 +997,21 @@
       "2027-12-31": { th: "วันสิ้นปี", en: "New Year's Eve" }
     };
 
+    const INTERNATIONAL_IMPORTANT_DAYS = {
+      "2026-02-14": { th: "วันวาเลนไทน์", en: "Valentine's Day" },
+      "2026-02-17": { th: "วันตรุษจีน", en: "Chinese New Year" },
+      "2026-03-08": { th: "วันสตรีสากล", en: "International Women's Day" },
+      "2026-04-22": { th: "วันคุ้มครองโลก", en: "Earth Day" },
+      "2026-10-31": { th: "วันฮาโลวีน", en: "Halloween" },
+      "2026-12-25": { th: "วันคริสต์มาส", en: "Christmas Day" },
+      "2027-02-06": { th: "วันตรุษจีน", en: "Chinese New Year" },
+      "2027-02-14": { th: "วันวาเลนไทน์", en: "Valentine's Day" },
+      "2027-03-08": { th: "วันสตรีสากล", en: "International Women's Day" },
+      "2027-04-22": { th: "วันคุ้มครองโลก", en: "Earth Day" },
+      "2027-10-31": { th: "วันฮาโลวีน", en: "Halloween" },
+      "2027-12-25": { th: "วันคริสต์มาส", en: "Christmas Day" }
+    };
+
     const DEFAULT_PEOPLE = [
       { id: "emp-dodo", name: "Apisith Kogram" },
       { id: "emp-mink", name: "Thanachot Phuttiwarakul" },
@@ -981,8 +1044,10 @@
         legendNight19: "🌙 กะดึก 19:00",
         legendNight20: "🌙 กะดึก 20:00",
         legendWeekend: "เสาร์–อาทิตย์",
-        legendHoliday: "วันหยุดนักขัตฤกษ์",
-        holidayBannerPrefix: "🎌 วันหยุดนักขัตฤกษ์:",
+        legendHoliday: "วันหยุด/วันสำคัญ",
+        holidayBannerPrefix: "🎉 วันสำคัญ:",
+        importantDaysTitle: "วันสำคัญประจำเดือน",
+        noImportantDays: "ไม่มีวันสำคัญในเดือนนี้",
         weekdays: ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."],
         allEmployeesFilter: "พนักงานทุกคน",
         filterThisMonth: "เฉพาะเดือนที่ดู",
@@ -1078,8 +1143,10 @@
         legendNight19: "🌙 Night 19:00",
         legendNight20: "🌙 Night 20:00",
         legendWeekend: "Weekend",
-        legendHoliday: "Public Holiday",
-        holidayBannerPrefix: "🎌 Public Holiday:",
+        legendHoliday: "Holiday / important day",
+        holidayBannerPrefix: "🎉 Important day:",
+        importantDaysTitle: "Important Days This Month",
+        noImportantDays: "No important days this month",
         weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
         allEmployeesFilter: "All employees",
         filterThisMonth: "Selected month",
@@ -1300,8 +1367,28 @@
     }
 
     function getHolidayLabel(key) {
-      const entry = THAI_PUBLIC_HOLIDAYS[key];
-      return entry ? entry[currentLang] : "";
+      return [THAI_PUBLIC_HOLIDAYS[key], INTERNATIONAL_IMPORTANT_DAYS[key]]
+        .filter(Boolean)
+        .map(entry => entry[currentLang])
+        .join(" / ");
+    }
+
+    function renderImportantDays(prefix) {
+      const dates = [...new Set([
+        ...Object.keys(THAI_PUBLIC_HOLIDAYS),
+        ...Object.keys(INTERNATIONAL_IMPORTANT_DAYS)
+      ])]
+        .filter(key => key.startsWith(prefix))
+        .sort();
+
+      $("importantDaysList").innerHTML = dates.length
+        ? dates.map(key => `
+            <div class="important-day-item">
+              <time datetime="${key}">${escapeHtml(dateLabel(key))}</time>
+              <span>${escapeHtml(getHolidayLabel(key))}</span>
+            </div>
+          `).join("")
+        : `<div class="empty">${escapeHtml(t("noImportantDays"))}</div>`;
     }
 
     function getShiftHours(shift) {
@@ -1682,7 +1769,7 @@
         const hiddenCount = shifts.length - visibleShifts.length;
 
         const holidayHtml = holidayName
-          ? `<div class="holiday-label" title="${escapeHtml(holidayName)}">🎌 ${escapeHtml(holidayName)}</div>`
+          ? `<span class="holiday-label" title="${escapeHtml(holidayName)}">${escapeHtml(holidayName)}</span>`
           : "";
 
         const events = visibleShifts.map(shift => {
@@ -1701,16 +1788,19 @@
 
         html += `<div class="${classes}" data-date="${key}">
           <div class="day-header">
-            <span class="daynum">${day.getDate()}</span>
+            <div class="day-date-group">
+              <span class="daynum">${day.getDate()}</span>
+              ${holidayHtml}
+            </div>
             ${shifts.length ? `<span class="day-count">${shifts.length}</span>` : ""}
           </div>
-          ${holidayHtml}
           ${events}
           ${moreHtml}
         </div>`;
       }
 
       $("calendar").innerHTML = html;
+      renderImportantDays(prefix);
       renderDayDetails();
       renderMonthlySummary(prefix);
     }
