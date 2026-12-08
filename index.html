@@ -320,6 +320,11 @@
       gap: 3px;
     }
 
+    .day:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
     .day.weekend {
       background: var(--weekend-bg);
       border-color: var(--weekend-border);
@@ -477,9 +482,10 @@
       grid-template-columns: 1.15fr 1fr;
       gap: 16px;
       margin-top: 16px;
+      min-width: 0;
     }
 
-    .calendar-bottom-grid .panel { margin-top: 0; }
+    .calendar-bottom-grid .panel { margin-top: 0; min-width: 0; }
 
     .panel-head {
       display: flex;
@@ -524,6 +530,8 @@
       border-collapse: collapse;
       font-size: 13px;
     }
+
+    #monthlySummary { overflow-x: auto; }
 
     .summary-table th, .summary-table td {
       padding: 8px 6px;
@@ -730,19 +738,167 @@
 
     [hidden] { display: none !important; }
 
+    @media (max-width: 1024px) {
+      .wrap { max-width: 900px; }
+      .panel { padding: 16px; }
+      .day { height: 104px; }
+      button, input, select, .slot-pill { min-height: 44px; }
+    }
+
     @media (max-width: 860px) {
       .calendar-bottom-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 760px) {
       .manage-grid { grid-template-columns: 1fr; }
-      .day { height: 84px; padding: 4px; }
-      .event { font-size: 10px; padding: 1px 3px; }
-      .holiday-label { font-size: 8px; }
       .topbar { align-items: flex-start; }
-      .monthbar button { padding: 6px 8px; font-size: 13px; }
-      .wrap { margin-top: 16px; }
-      .slot-pills { grid-template-columns: 1fr; }
+      .wrap { margin: 16px auto 32px; padding: 0 12px; }
+      .panel { padding: 14px; }
+      .day { height: 92px; }
+      .monthbar button { min-height: 44px; padding: 8px 10px; }
+      button, .slot-pill { min-height: 44px; }
+      .toolbar-group { width: 100%; }
+      .filter-select { min-width: 0; }
+      .slot-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .slot-pill { padding: 10px 6px; }
+      .people-form { align-items: stretch; }
+      .people-form button { min-width: 96px; }
+    }
+
+    @media (max-width: 560px) {
+      h1 { font-size: 22px; }
+      .topbar {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .topbar-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+      }
+
+      .topbar-actions button {
+        min-width: 0;
+        min-height: 46px;
+        padding: 8px;
+        white-space: normal;
+        line-height: 1.25;
+      }
+
+      .subbar {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .subbar .hint { margin-bottom: 0; }
+      .subbar .toolbar-group { display: grid; grid-template-columns: 1fr; }
+      .subbar .toolbar-group select, .subbar .toolbar-group button { width: 100%; }
+
+      .panel { padding: 12px; border-radius: 10px; }
+      .monthbar {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .monthbar h2 {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        font-size: 19px;
+      }
+
+      .monthbar-nav { gap: 6px; }
+      .monthbar-nav:first-child { grid-column: 1 / 3; grid-row: 2; }
+      .monthbar-nav:last-child { grid-column: 3; grid-row: 2; }
+      .monthbar-nav:last-child button { width: 100%; }
+      .monthbar button { padding: 7px 5px; font-size: 13px; }
+
+      .calendar-meta {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .legend { gap: 8px 12px; }
+      .legend-item { font-size: 12px; }
+      .weekdays, .calendar { gap: 3px; }
+      .weekdays { margin-top: 10px; font-size: 12px; }
+      .weekdays > div { padding: 6px 0; }
+      .day { height: 68px; min-width: 0; padding: 4px 3px; border-radius: 6px; }
+      .day-header { margin-bottom: 2px; }
+      .daynum { font-size: 12px; }
+      .day.today .daynum { padding: 1px 4px; font-size: 11px; }
+      .day-count { font-size: 10px; }
+      .holiday-label { display: none; }
+      .event {
+        flex: 0 0 5px;
+        width: 12px;
+        height: 5px;
+        padding: 0;
+        border: 0;
+        border-radius: 999px;
+        font-size: 0;
+        line-height: 0;
+      }
+      .event-more { display: none; }
+      .calendar-bottom-grid { gap: 12px; margin-top: 12px; }
+      .panel-head { align-items: flex-start; }
+      .panel-head h2, .panel-head h3 { font-size: 16px; }
+      .important-days-list { grid-template-columns: 1fr; }
+      .important-day-item { padding: 9px 10px; }
+      .summary-table { min-width: 440px; }
+
+      .shift-row, .person-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .row-actions { width: 100%; gap: 8px; }
+      .row-actions button { flex: 1; }
+      .people-form { flex-direction: column; }
+      .people-form button { width: 100%; }
+      .panel-head .toolbar-group { width: 100%; }
+      .panel-head .toolbar-group { display: grid; grid-template-columns: 1fr; }
+      .panel-head .toolbar-group select { width: 100%; }
+      .actions { flex-direction: column; }
+      .toast-container {
+        right: 12px;
+        bottom: max(12px, env(safe-area-inset-bottom));
+        left: 12px;
+        max-width: none;
+      }
+
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+      .modal-card {
+        max-width: none;
+        padding: 20px 16px max(16px, env(safe-area-inset-bottom));
+        border-radius: 16px 16px 0 0;
+      }
+
+      .modal-actions { display: grid; grid-template-columns: 1fr 1fr; }
+      .modal-actions button { min-height: 48px; }
+    }
+
+    @media (max-width: 360px) {
+      .wrap { padding: 0 8px; }
+      .panel { padding: 10px; }
+      .weekdays, .calendar { gap: 2px; }
+      .day { height: 62px; padding: 3px 2px; }
+      .topbar-actions button { font-size: 13px; }
+      .legend { gap: 7px 10px; }
+      .legend-item { font-size: 11px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
 
     @media print {
@@ -766,8 +922,8 @@
       <div class="topbar-actions">
         <button id="backToCalendar" data-i18n="backToCalendar" hidden>← กลับปฏิทิน</button>
         <button id="exportBtn" type="button" data-i18n="exportBtn">⬇ ส่งออก JSON</button>
-        <button id="importBtn" type="button" data-i18n="importBtn">⬆ นำเข้า JSON</button>
-        <button id="importCsvBtn" type="button" data-i18n="importCsvBtn">📊 นำเข้า CSV</button>
+        <button id="importBtn" type="button" data-i18n="importBtn">⬆ นำเข้าข้อมูล</button>
+        <button id="clearDataBtn" type="button" class="btn-danger" data-i18n="clearDataBtn">ล้างข้อมูลทั้งหมด</button>
         <input id="importFileInput" type="file" accept=".json,application/json" hidden>
         <input id="importCsvInput" type="file" accept=".csv,text/csv,text/plain" hidden>
         <button id="printBtn" type="button" data-i18n="printBtn">🖨 พิมพ์</button>
@@ -1031,11 +1187,20 @@
         appTitle: "ตารางงาน",
         backToCalendar: "← กลับปฏิทิน",
         exportBtn: "⬇ ส่งออก JSON",
-        importBtn: "⬆ นำเข้า JSON",
-        importCsvBtn: "📊 นำเข้า CSV",
+        importBtn: "⬆ นำเข้าข้อมูล",
+        importChoiceTitle: "เลือกรูปแบบการนำเข้า",
+        importChoiceMessage: "เลือกไฟล์ตารางที่ต้องการนำเข้า",
+        importJsonOption: "นำเข้า JSON",
+        importCsvOption: "นำเข้า CSV",
+        calendarDayAria: (label, shiftCount, holiday) =>
+          `${label}${holiday ? `, ${holiday}` : ""}, ${shiftCount} กะ`,
+        clearDataBtn: "ล้างข้อมูลทั้งหมด",
+        clearDataTitle: "ยืนยันการล้างข้อมูล",
+        confirmClearDataMsg: "ลบรายชื่อพนักงานและกะงานทั้งหมดจากเบราว์เซอร์นี้หรือไม่? การลบไม่สามารถย้อนกลับได้",
+        toastCleared: "ล้างข้อมูลทั้งหมดแล้ว",
         printBtn: "🖨 พิมพ์",
         calendarHint: "คลิกวันที่เพื่อดูรายละเอียดกะงานด้านล่าง หรือกดปุ่มเพื่อจัดการตารางงาน",
-        openManage: "＋ เพิ่มตารางงาน",
+        openManage: "จัดการตารางงาน",
         prevMonth: "← ก่อนหน้า",
         todayBtn: "วันนี้",
         nextMonth: "ถัดไป →",
@@ -1130,11 +1295,20 @@
         appTitle: "Work Schedule",
         backToCalendar: "← Back to Calendar",
         exportBtn: "⬇ Export JSON",
-        importBtn: "⬆ Import JSON",
-        importCsvBtn: "📊 Import CSV",
+        importBtn: "⬆ Import Data",
+        importChoiceTitle: "Choose import format",
+        importChoiceMessage: "Select the schedule file format to import.",
+        importJsonOption: "Import JSON",
+        importCsvOption: "Import CSV",
+        calendarDayAria: (label, shiftCount, holiday) =>
+          `${label}${holiday ? `, ${holiday}` : ""}, ${shiftCount} shifts`,
+        clearDataBtn: "Clear All Data",
+        clearDataTitle: "Confirm clearing data",
+        confirmClearDataMsg: "Delete all employees and shifts from this browser? This cannot be undone.",
+        toastCleared: "All data cleared",
         printBtn: "🖨 Print",
         calendarHint: "Click any date to inspect shifts below, or open management.",
-        openManage: "＋ Add Shift",
+        openManage: "Manage",
         prevMonth: "← Prev",
         todayBtn: "Today",
         nextMonth: "Next →",
@@ -1529,19 +1703,23 @@
         };
 
         const onConfirm = () => {
-          cleanup(mode === "prompt" ? input.value : true);
+          cleanup(mode === "prompt" ? input.value : mode === "choice" ? "json" : true);
         };
 
         const onCancel = () => {
-          cleanup(mode === "prompt" ? null : false);
+          cleanup(mode === "prompt" ? null : mode === "choice" ? "csv" : false);
+        };
+
+        const onDismiss = () => {
+          cleanup(mode === "prompt" || mode === "choice" ? null : false);
         };
 
         const onBackdrop = event => {
-          if (event.target === modal) onCancel();
+          if (event.target === modal) onDismiss();
         };
 
         const onKey = event => {
-          if (event.key === "Escape") onCancel();
+          if (event.key === "Escape") onDismiss();
           if (event.key === "Enter" && mode === "prompt") {
             event.preventDefault();
             onConfirm();
@@ -1786,7 +1964,9 @@
           ? `<div class="event-more">${escapeHtml(t("moreShifts")(hiddenCount))}</div>`
           : "";
 
-        html += `<div class="${classes}" data-date="${key}">
+        html += `<div class="${classes}" data-date="${key}" role="button" tabindex="${key === selectedDate ? 0 : -1}"
+          aria-pressed="${key === selectedDate}"
+          aria-label="${escapeHtml(t("calendarDayAria")(dateLabel(key), shifts.length, holidayName))}">
           <div class="day-header">
             <div class="day-date-group">
               <span class="daynum">${day.getDate()}</span>
@@ -2254,14 +2434,46 @@
       showToast(t("toastExported"), "success");
     });
 
-    $("importBtn").addEventListener("click", () => {
-      $("importFileInput").value = "";
-      $("importFileInput").click();
+    $("importBtn").addEventListener("click", async () => {
+      const format = await openDialog({
+        title: t("importChoiceTitle"),
+        message: t("importChoiceMessage"),
+        mode: "choice",
+        confirmText: t("importJsonOption"),
+        cancelText: t("importCsvOption")
+      });
+
+      if (format === "json") {
+        $("importFileInput").value = "";
+        $("importFileInput").click();
+      } else if (format === "csv") {
+        $("importCsvInput").value = "";
+        $("importCsvInput").click();
+      }
     });
 
-    $("importCsvBtn").addEventListener("click", () => {
-      $("importCsvInput").value = "";
-      $("importCsvInput").click();
+    $("clearDataBtn").addEventListener("click", async () => {
+      const confirmed = await openDialog({
+        title: t("clearDataTitle"),
+        message: t("confirmClearDataMsg"),
+        confirmText: t("clearDataBtn"),
+        danger: true
+      });
+
+      if (!confirmed) return;
+
+      data = { people: [], shifts: [] };
+      calendarFilterPersonId = "";
+      shiftListFilterPersonId = "";
+      selectedDate = dateKey(today);
+      shownMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+      localStorage.setItem(SEEDED_PEOPLE_KEY, "1");
+      localStorage.setItem(EMBEDDED_SCHEDULE_KEY, "1");
+      saveData();
+      resetShiftForm(selectedDate);
+      renderCalendar();
+      if (!$("managePage").hidden) renderManagePage();
+      showToast(t("toastCleared"), "success");
     });
 
     $("importCsvInput").addEventListener("change", async event => {
@@ -2375,16 +2587,41 @@
       renderManagePage();
     });
 
-    $("calendar").addEventListener("click", event => {
-      const cell = event.target.closest("[data-date]");
-      if (!cell) return;
-
-      selectedDate = cell.dataset.date;
+    function selectCalendarDate(date) {
+      selectedDate = date;
       const clickedDate = new Date(selectedDate + "T00:00:00");
       if (clickedDate.getMonth() !== shownMonth.getMonth() || clickedDate.getFullYear() !== shownMonth.getFullYear()) {
         shownMonth = new Date(clickedDate.getFullYear(), clickedDate.getMonth(), 1);
       }
       renderCalendar();
+      $("calendar").querySelector('[aria-pressed="true"]')?.focus();
+    }
+
+    $("calendar").addEventListener("click", event => {
+      const cell = event.target.closest("[data-date]");
+      if (cell) selectCalendarDate(cell.dataset.date);
+    });
+
+    $("calendar").addEventListener("keydown", event => {
+      const cell = event.target.closest("[data-date]");
+      if (!cell) return;
+
+      const dayOffset = {
+        ArrowLeft: -1,
+        ArrowRight: 1,
+        ArrowUp: -7,
+        ArrowDown: 7
+      }[event.key];
+
+      if (dayOffset) {
+        event.preventDefault();
+        const nextDate = new Date(cell.dataset.date + "T00:00:00");
+        nextDate.setDate(nextDate.getDate() + dayOffset);
+        selectCalendarDate(dateKey(nextDate));
+      } else if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        selectCalendarDate(cell.dataset.date);
+      }
     });
 
     $("dayDetailList").addEventListener("click", async event => {
