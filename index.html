@@ -885,6 +885,7 @@
   <script>
     const STORAGE_KEY = "simple-work-calendar-v1";
     const SEEDED_PEOPLE_KEY = "simple-work-calendar-default-people-v1";
+    const EMBEDDED_SCHEDULE_KEY = "simple-work-calendar-embedded-schedule-v1";
     const LANG_STORAGE_KEY = "simple-work-calendar-lang";
     const THEME_STORAGE_KEY = "simple-work-calendar-theme";
     const MAX_CELL_EVENTS = 3;
@@ -1184,6 +1185,8 @@
         : String(Date.now() + Math.random());
     }
 
+    const EMBEDDED_SCHEDULE = {"people":[{"id":"emp-dodo","name":"Apisith Kogram (Dodo)"},{"id":"emp-mink","name":"Thanachot Phuttiwarakul (Mink)"},{"id":"emp-yok","name":"Sasiwan Laohapornsvan (Yok)"},{"id":"emp-milk","name":"Prapatsorn Sodjaimai (Milk)"},{"id":"emp-khing","name":"Phanuwat keawon (Khing)"},{"id":"emp-min","name":"Pipatpong Srisara (Min)"},{"id":"emp-bo","name":"Tinapat Sangdang (Bo)"},{"id":"emp-pick","name":"Phanuphong Lachantha (Pick)"},{"id":"emp-nack","name":"Supaporn Khumsombat (Nack)"},{"id":"emp-tan","name":"Phudtan Sodsai (Tan)"}],"shifts":[{"id":"0f99c89d-5dbb-4036-a656-c3584b2e6ee4","date":"2026-12-09","personId":"emp-yok","start":"08:00","end":"20:00"},{"id":"92005449-00e7-4e1b-b2f7-84406c3b0a41","date":"2026-12-10","personId":"emp-yok","start":"08:00","end":"20:00"},{"id":"9012d8e3-6722-49af-b28a-ff455c1f59fc","date":"2026-12-11","personId":"emp-yok","start":"08:00","end":"20:00"},{"id":"c877abdb-2667-4973-a6ee-be1df1ce60fd","date":"2026-12-09","personId":"emp-mink","start":"07:00","end":"19:00"},{"id":"965759bd-f99b-48c5-99df-0427f207fac8","date":"2026-12-10","personId":"emp-mink","start":"07:00","end":"19:00"},{"id":"d23bbe88-7c06-4eb7-83ff-5f27ba49d816","date":"2026-12-11","personId":"emp-mink","start":"07:00","end":"19:00"},{"id":"6d6cb758-6942-4f4b-b46c-8d3d0f2595dd","date":"2026-12-09","personId":"emp-bo","start":"19:00","end":"07:00"},{"id":"9dea41bf-4ecb-4695-ab6a-c35e5fc5c47e","date":"2026-12-10","personId":"emp-bo","start":"19:00","end":"07:00"},{"id":"420b7939-1ee0-42f8-ab50-460eb8679d56","date":"2026-12-11","personId":"emp-bo","start":"19:00","end":"07:00"},{"id":"79ccd864-c516-4a2b-bacb-2c373c4a5fb5","date":"2026-12-09","personId":"emp-nack","start":"20:00","end":"08:00"},{"id":"e597f9ee-35ef-44cb-863b-298f57d30e1a","date":"2026-12-10","personId":"emp-nack","start":"20:00","end":"08:00"},{"id":"29e32f90-2fd5-4382-a263-0b99c84e2879","date":"2026-12-11","personId":"emp-nack","start":"20:00","end":"08:00"}]};
+
     function loadData() {
       let loaded = { people: [], shifts: [] };
 
@@ -1205,6 +1208,40 @@
         });
 
         localStorage.setItem(SEEDED_PEOPLE_KEY, "1");
+      }
+
+      if (!localStorage.getItem(EMBEDDED_SCHEDULE_KEY)) {
+        const personIds = new Map();
+
+        EMBEDDED_SCHEDULE.people.forEach(person => {
+          const personName = String(person.name || "").trim().toLowerCase();
+          const existing = loaded.people.find(item =>
+            item.id === person.id || String(item.name || "").trim().toLowerCase() === personName
+          );
+
+          if (existing) {
+            personIds.set(person.id, existing.id);
+          } else {
+            loaded.people.push({ ...person });
+            personIds.set(person.id, person.id);
+          }
+        });
+
+        EMBEDDED_SCHEDULE.shifts.forEach(shift => {
+          const personId = personIds.get(shift.personId) || shift.personId;
+          const alreadyExists = loaded.shifts.some(existing =>
+            existing.id === shift.id ||
+            (existing.date === shift.date && existing.personId === personId &&
+              existing.start === shift.start && existing.end === shift.end)
+          );
+
+          if (!alreadyExists) {
+            loaded.shifts.push({ ...shift, personId });
+          }
+        });
+
+        localStorage.setItem(SEEDED_PEOPLE_KEY, "1");
+        localStorage.setItem(EMBEDDED_SCHEDULE_KEY, "1");
         localStorage.setItem(STORAGE_KEY, JSON.stringify(loaded));
       }
 
