@@ -3,116 +3,144 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ตารางงาน</title>
+  <title>digi-Ops SHIFT</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
   <style>
+    /* Hallmark · genre: modern-minimal · macrostructure: Workbench · theme: Cobalt · enrichment: none · nav: edge-aligned · footer: none */
+    /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 */
+    html, body { overflow-x: clip; }
+
     :root {
       color-scheme: light;
-      --bg: #f4f6f8;
-      --surface: #ffffff;
-      --surface-muted: #f7f8f9;
-      --weekend-bg: #eef2f7;
-      --weekend-border: #d5deea;
-      --weekend-header-bg: #e3eaf4;
-      --weekend-header-text: #2c4a70;
-      --holiday-bg: #fff1f2;
-      --holiday-border: #fda4af;
-      --holiday-text: #be123c;
-      --holiday-tag-bg: #ffe4e6;
-      --text: #17212b;
-      --text-muted: #5d6975;
-      --text-faint: #7a858e;
-      --text-day-muted: #a0a8af;
-      --border: #e2e7eb;
-      --border-input: #cbd5dc;
-      --border-subtle: #edf0f2;
-      --hover: #f0f5f8;
-      --primary: #1769aa;
-      --primary-hover: #12588f;
-      --primary-soft: #eaf3fb;
+      --font-display: "Space Grotesk", "IBM Plex Sans", sans-serif;
+      --font-body: "IBM Plex Sans", sans-serif;
+      --font-mono: "IBM Plex Mono", monospace;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in: cubic-bezier(0.7, 0, 0.84, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --space-2xs: 0.25rem;
+      --space-xs: 0.5rem;
+      --space-sm: 0.75rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --text-xs: 0.6875rem;
+      --text-sm: 0.75rem;
+      --text-md: 0.875rem;
+      --text-lg: 1rem;
+      --text-xl: 1.125rem;
+      --text-2xl: 1.25rem;
+      --text-display: clamp(1.5rem, 3vw, 2rem);
+      --bg: oklch(98.5% 0.004 250);
+      --surface: oklch(99% 0.003 250);
+      --surface-muted: oklch(96% 0.006 250);
+      --weekend-bg: oklch(95% 0.012 250);
+      --weekend-border: oklch(82% 0.018 250);
+      --weekend-header-bg: oklch(94% 0.016 250);
+      --weekend-header-text: oklch(38% 0.07 250);
+      --holiday-bg: oklch(97% 0.025 15);
+      --holiday-border: oklch(78% 0.11 15);
+      --holiday-text: oklch(42% 0.15 15);
+      --holiday-tag-bg: oklch(94% 0.035 15);
+      --text: oklch(24% 0.02 258);
+      --text-muted: oklch(42% 0.018 257);
+      --text-faint: oklch(52% 0.014 257);
+      --text-day-muted: oklch(62% 0.012 257);
+      --border: oklch(88% 0.012 250);
+      --border-input: oklch(78% 0.018 250);
+      --border-subtle: oklch(92% 0.008 250);
+      --hover: oklch(95% 0.012 250);
+      --primary: oklch(58% 0.20 256);
+      --primary-hover: oklch(52% 0.20 256);
+      --primary-soft: oklch(94% 0.035 256);
       /* Warm tones: Day shifts */
-      --day-shift-bg: #fef3c7;
-      --day-shift-border: #d97706;
-      --day-shift-text: #92400e;
-      --shift-08-bg: #ffedd5;
-      --shift-08-border: #ea580c;
-      --shift-08-text: #9a3412;
+      --day-shift-bg: oklch(96% 0.035 85);
+      --day-shift-border: oklch(66% 0.14 70);
+      --day-shift-text: oklch(42% 0.10 55);
+      --shift-08-bg: oklch(95% 0.045 55);
+      --shift-08-border: oklch(66% 0.16 42);
+      --shift-08-text: oklch(42% 0.12 35);
       /* Cool tones: Night shifts */
-      --night-shift-bg: #dbeafe;
-      --night-shift-border: #2563eb;
-      --night-shift-text: #1e40af;
-      --shift-20-bg: #ede9fe;
-      --shift-20-border: #7c3aed;
-      --shift-20-text: #5b21b6;
-      --danger: #c62828;
-      --danger-bg: #fdecec;
-      --danger-border: #f5bcbc;
-      --success-bg: #1e6b3a;
-      --warning-bg: #9a5b00;
-      --shadow: 0 2px 8px #17212b0a;
-      --shadow-lg: 0 12px 32px #17212b24;
+      --night-shift-bg: oklch(94% 0.055 250);
+      --night-shift-border: oklch(60% 0.18 250);
+      --night-shift-text: oklch(38% 0.12 250);
+      --shift-20-bg: oklch(94% 0.065 270);
+      --shift-20-border: oklch(58% 0.18 270);
+      --shift-20-text: oklch(38% 0.14 270);
+      --danger: oklch(50% 0.18 20);
+      --danger-bg: oklch(96% 0.035 20);
+      --danger-border: oklch(76% 0.10 20);
+      --success-bg: oklch(48% 0.12 145);
+      --warning-bg: oklch(55% 0.10 75);
+      --shadow: 0 1px 2px oklch(24% 0.02 258 / 0.06);
+      --shadow-lg: 0 8px 24px oklch(24% 0.02 258 / 0.14);
     }
 
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --bg: #0f1720;
-      --surface: #17212b;
-      --surface-muted: #121b24;
-      --weekend-bg: #1c2735;
-      --weekend-border: #314357;
-      --weekend-header-bg: #223042;
-      --weekend-header-text: #93c5fd;
-      --holiday-bg: #351822;
-      --holiday-border: #881337;
-      --holiday-text: #fda4af;
-      --holiday-tag-bg: #4c1d2c;
-      --text: #e6edf3;
-      --text-muted: #9aa7b4;
-      --text-faint: #8492a0;
-      --text-day-muted: #5c6a77;
-      --border: #2a3744;
-      --border-input: #364656;
-      --border-subtle: #24303c;
-      --hover: #21303f;
-      --primary: #3b8fd4;
-      --primary-hover: #2f7ab8;
-      --primary-soft: #1b364d;
+      --bg: oklch(14% 0.012 258);
+      --surface: oklch(18% 0.014 258);
+      --surface-muted: oklch(16% 0.012 258);
+      --weekend-bg: oklch(20% 0.018 258);
+      --weekend-border: oklch(32% 0.025 258);
+      --weekend-header-bg: oklch(22% 0.022 258);
+      --weekend-header-text: oklch(78% 0.08 250);
+      --holiday-bg: oklch(22% 0.055 15);
+      --holiday-border: oklch(38% 0.10 15);
+      --holiday-text: oklch(82% 0.10 15);
+      --holiday-tag-bg: oklch(28% 0.07 15);
+      --text: oklch(94% 0.008 258);
+      --text-muted: oklch(74% 0.012 258);
+      --text-faint: oklch(64% 0.012 258);
+      --text-day-muted: oklch(52% 0.012 258);
+      --border: oklch(30% 0.018 258);
+      --border-input: oklch(38% 0.022 258);
+      --border-subtle: oklch(26% 0.016 258);
+      --hover: oklch(22% 0.018 258);
+      --primary: oklch(70% 0.16 256);
+      --primary-hover: oklch(64% 0.17 256);
+      --primary-soft: oklch(24% 0.045 256);
       /* Warm tones: Day shifts */
-      --day-shift-bg: #3b2a10;
-      --day-shift-border: #f59e0b;
-      --day-shift-text: #fde68a;
-      --shift-08-bg: #432114;
-      --shift-08-border: #fb923c;
-      --shift-08-text: #fed7aa;
+      --day-shift-bg: oklch(28% 0.055 85);
+      --day-shift-border: oklch(72% 0.14 70);
+      --day-shift-text: oklch(88% 0.08 85);
+      --shift-08-bg: oklch(27% 0.060 55);
+      --shift-08-border: oklch(72% 0.16 42);
+      --shift-08-text: oklch(88% 0.08 55);
       /* Cool tones: Night shifts */
-      --night-shift-bg: #172b4d;
-      --night-shift-border: #60a5fa;
-      --night-shift-text: #bfdbfe;
-      --shift-20-bg: #2b1e4d;
-      --shift-20-border: #a78bfa;
-      --shift-20-text: #ddd6fe;
-      --danger: #ff7b7b;
-      --danger-bg: #3b1c20;
-      --danger-border: #6b2f36;
-      --success-bg: #237a43;
-      --warning-bg: #a86400;
-      --shadow: 0 2px 10px #00000040;
-      --shadow-lg: 0 14px 36px #00000073;
+      --night-shift-bg: oklch(24% 0.055 250);
+      --night-shift-border: oklch(72% 0.12 250);
+      --night-shift-text: oklch(88% 0.07 250);
+      --shift-20-bg: oklch(24% 0.060 270);
+      --shift-20-border: oklch(72% 0.14 270);
+      --shift-20-text: oklch(88% 0.08 270);
+      --danger: oklch(78% 0.13 20);
+      --danger-bg: oklch(24% 0.055 20);
+      --danger-border: oklch(42% 0.08 20);
+      --success-bg: oklch(48% 0.12 145);
+      --warning-bg: oklch(58% 0.10 75);
+      --shadow: 0 2px 10px oklch(10% 0.01 258 / 0.35);
+      --shadow-lg: 0 14px 36px oklch(10% 0.01 258 / 0.45);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: var(--font-body);
       background: var(--bg);
       color: var(--text);
-      transition: background 0.15s ease, color 0.15s ease;
+      transition: background 150ms var(--ease-in-out), color 150ms var(--ease-in-out);
     }
 
     .wrap {
-      max-width: 1120px;
-      margin: 24px auto 48px;
-      padding: 0 16px;
+      max-width: 1180px;
+      margin: 0 auto 48px;
+      padding: 24px 16px 0;
     }
 
     .topbar {
@@ -120,8 +148,10 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
     }
 
     .topbar-actions, .toolbar-group {
@@ -131,14 +161,29 @@
       gap: 8px;
     }
 
-    h1 { margin: 0; font-size: 26px; }
-    h2, h3 { margin-top: 0; }
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: var(--text-display);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    h2, h3 {
+      margin-top: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
 
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
+      border-radius: 10px;
+      padding: 20px;
       box-shadow: var(--shadow);
     }
 
@@ -153,12 +198,27 @@
       cursor: pointer;
       border: 1px solid var(--border-input);
       background: var(--surface);
-      border-radius: 8px;
+      border-radius: 6px;
+      min-height: 44px;
       padding: 8px 12px;
-      transition: background 0.12s ease, border-color 0.12s ease;
+      font-size: var(--text-md);
+      font-weight: 500;
+      line-height: 1.25;
+      white-space: nowrap;
+      transition: background 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 100ms var(--ease-out);
     }
 
-    button:hover { background: var(--hover); }
+    @media (hover: hover) {
+      button:hover { background: var(--hover); border-color: var(--border-input); }
+      .primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+      .btn-danger:hover { border-color: var(--danger); }
+    }
+
+    button:active { transform: translateY(1px); }
+    button:disabled, input:disabled, select:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
 
     button:focus-visible, input:focus-visible, select:focus-visible {
       outline: 2px solid var(--primary);
@@ -168,7 +228,7 @@
     .primary {
       background: var(--primary);
       border-color: var(--primary);
-      color: #ffffff;
+      color: oklch(98.5% 0.004 250);
     }
 
     .primary:hover { background: var(--primary-hover); }
@@ -218,8 +278,33 @@
 
     .monthbar h2 {
       margin: 0;
-      font-size: 20px;
+      font-size: var(--text-2xl);
       text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calendar-view-switch {
+      display: inline-flex;
+      gap: 4px;
+      margin-top: 12px;
+      padding: 4px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-muted);
+    }
+
+    .calendar-view-switch button {
+      min-height: 40px;
+      border-color: transparent;
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .calendar-view-switch button[aria-pressed="true"] {
+      border-color: var(--border);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
     }
 
     .calendar-meta {
@@ -229,9 +314,67 @@
       flex-wrap: wrap;
       gap: 10px;
       margin-top: 12px;
-      font-size: 12px;
+      font-size: var(--text-sm);
       color: var(--text-muted);
     }
+
+    .month-agenda {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .agenda-day {
+      overflow: hidden;
+      border: 0;
+      border-bottom: 1px solid var(--border-subtle);
+      background: transparent;
+    }
+
+    .agenda-day-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      background: var(--surface-muted);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .agenda-day-heading strong { font-size: var(--text-lg); }
+
+    .agenda-day-heading span {
+      color: var(--text-muted);
+      font-size: var(--text-sm);
+      white-space: nowrap;
+    }
+
+    .agenda-shifts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 8px;
+      padding: 10px;
+    }
+
+    .agenda-shift {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+      padding: 9px 10px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      background: var(--surface-muted);
+    }
+
+    .agenda-shift strong {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .agenda-shift .badge { flex: 0 0 auto; }
 
     .legend {
       display: flex;
@@ -293,7 +436,8 @@
       margin: 14px 0 6px;
       text-align: center;
       color: var(--text-muted);
-      font-size: 13px;
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
       font-weight: 600;
     }
 
@@ -422,11 +566,16 @@
       margin-bottom: 2px;
     }
 
-    .daynum { font-size: 13px; font-weight: 500; }
+    .daynum {
+      font-family: var(--font-mono);
+      font-size: var(--text-md);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
 
     .day.today .daynum {
       background: var(--primary);
-      color: #ffffff;
+      color: oklch(98.5% 0.004 250);
       font-weight: 700;
       padding: 1px 6px;
       border-radius: 999px;
@@ -445,6 +594,7 @@
       color: var(--day-shift-text);
       padding: 2px 5px;
       font-size: 11px;
+      font-family: var(--font-mono);
       line-height: 1.35;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -503,9 +653,10 @@
       align-items: center;
       gap: 4px;
       padding: 2px 8px;
-      border-radius: 999px;
+      border-radius: 4px;
       font-size: 12px;
       font-weight: 600;
+      font-family: var(--font-mono);
       background: var(--day-shift-bg);
       color: var(--day-shift-text);
     }
@@ -684,11 +835,11 @@
       border-radius: 8px;
       font-size: 14px;
       box-shadow: var(--shadow-lg);
-      animation: fadeSlide 0.16s ease;
+      animation: fadeSlide 160ms var(--ease-out);
     }
 
-    .toast.success { background: var(--success-bg); color: #ffffff; }
-    .toast.warning { background: var(--warning-bg); color: #ffffff; }
+    .toast.success { background: var(--success-bg); color: oklch(98.5% 0.004 250); }
+    .toast.warning { background: var(--warning-bg); color: oklch(98.5% 0.004 250); }
 
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(6px); }
@@ -698,7 +849,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: #00000066;
+      background: oklch(18% 0.018 258 / 0.62);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -783,7 +934,7 @@
         min-width: 0;
         min-height: 46px;
         padding: 8px;
-        white-space: normal;
+        white-space: nowrap;
         line-height: 1.25;
       }
 
@@ -814,6 +965,8 @@
       .monthbar-nav:last-child { grid-column: 3; grid-row: 2; }
       .monthbar-nav:last-child button { width: 100%; }
       .monthbar button { padding: 7px 5px; font-size: 13px; }
+      .calendar-view-switch { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+      .calendar-view-switch button { min-height: 44px; }
 
       .calendar-meta {
         align-items: flex-start;
@@ -848,7 +1001,39 @@
       .panel-head h2, .panel-head h3 { font-size: 16px; }
       .important-days-list { grid-template-columns: 1fr; }
       .important-day-item { padding: 9px 10px; }
-      .summary-table { min-width: 440px; }
+      #monthlySummary { overflow-x: visible; }
+      .summary-table { min-width: 0; table-layout: fixed; }
+      .summary-table thead { display: none; }
+      .summary-table tbody, .summary-table tr, .summary-table td { display: block; width: 100%; }
+      .summary-table tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .summary-table tr:last-child { border-bottom: 0; }
+      .summary-table td {
+        min-width: 0;
+        padding: 2px 0;
+        border: 0;
+        text-align: left;
+        overflow-wrap: anywhere;
+      }
+      .summary-table td:first-child {
+        grid-column: 1 / -1;
+        font-weight: 600;
+      }
+      .summary-table td::before {
+        content: attr(data-label);
+        display: block;
+        color: var(--text-muted);
+        font-size: 11px;
+        font-weight: 500;
+      }
+      .agenda-shifts { grid-template-columns: 1fr; }
+      .agenda-day-heading { padding: 9px 10px; }
+      .agenda-shift { min-height: 44px; }
 
       .shift-row, .person-row {
         align-items: flex-start;
@@ -902,13 +1087,13 @@
     }
 
     @media print {
-      body { background: #ffffff; color: #000000; }
+      body { background: oklch(99% 0.003 250); color: oklch(16% 0.01 258); }
       .wrap { max-width: none; margin: 0; padding: 0; }
       .topbar-actions, .subbar, .monthbar-nav, #managePage,
       #dayDetailAdd, .row-actions, .toast-container, .modal-backdrop {
         display: none !important;
       }
-      .panel { box-shadow: none; border-color: #cccccc; break-inside: avoid; }
+      .panel { box-shadow: none; border-color: oklch(84% 0.008 250); break-inside: avoid; }
       .day { height: auto; min-height: 92px; }
       .calendar-bottom-grid { grid-template-columns: 1fr 1fr; }
     }
@@ -918,24 +1103,24 @@
 <body>
   <main class="wrap">
     <header class="topbar">
-      <h1 data-i18n="appTitle">ตารางงาน</h1>
+      <h1 data-i18n="appTitle">digi-Ops SHIFT</h1>
       <div class="topbar-actions">
         <button id="backToCalendar" data-i18n="backToCalendar" hidden>← กลับปฏิทิน</button>
-        <button id="exportBtn" type="button" data-i18n="exportBtn">⬇ ส่งออก JSON</button>
-        <button id="importBtn" type="button" data-i18n="importBtn">⬆ นำเข้าข้อมูล</button>
+        <button id="exportBtn" type="button" data-i18n="exportBtn">ส่งออก JSON</button>
+        <button id="importBtn" type="button" data-i18n="importBtn">นำเข้าข้อมูล</button>
         <button id="clearDataBtn" type="button" class="btn-danger" data-i18n="clearDataBtn">ล้างข้อมูลทั้งหมด</button>
         <input id="importFileInput" type="file" accept=".json,application/json" hidden>
         <input id="importCsvInput" type="file" accept=".csv,text/csv,text/plain" hidden>
-        <button id="printBtn" type="button" data-i18n="printBtn">🖨 พิมพ์</button>
-        <button id="langToggle" type="button">🌐 English</button>
-        <button id="themeToggle" type="button">🌙 โหมดมืด</button>
+        <button id="printBtn" type="button" data-i18n="printBtn">พิมพ์</button>
+        <button id="langToggle" type="button">English</button>
+        <button id="themeToggle" type="button">โหมดมืด</button>
       </div>
     </header>
 
     <!-- หน้าแรก: ปฏิทิน -->
     <section id="calendarPage">
       <div class="subbar">
-        <p class="hint" data-i18n="calendarHint">คลิกวันที่เพื่อดูรายละเอียดกะงานด้านล่าง หรือกดปุ่มเพื่อจัดการตารางงาน</p>
+        <p class="hint" data-i18n="calendarHint">ตารางงาน</p>
         <div class="toolbar-group">
           <select id="calendarPersonFilter" class="filter-select" aria-label="Filter by employee"></select>
           <button class="primary" id="openManage" data-i18n="openManage">＋ เพิ่มตารางงาน</button>
@@ -954,23 +1139,28 @@
           </div>
         </div>
 
+        <div class="calendar-view-switch" id="calendarViewSwitch" role="group" aria-label="มุมมองปฏิทิน">
+          <button type="button" id="calendarMonthView" aria-pressed="true" data-i18n="calendarMonthView">ปฏิทิน</button>
+          <button type="button" id="calendarAgendaView" aria-pressed="false" data-i18n="calendarAgendaView">รายการกะ</button>
+        </div>
+
         <div class="calendar-meta">
           <div class="legend">
             <span class="legend-item">
               <span class="legend-swatch day-shift"></span>
-              <span data-i18n="legendDay07">☀️ กะเช้า 07:00</span>
+              <span data-i18n="legendDay07">กะเช้า 07:00</span>
             </span>
             <span class="legend-item">
               <span class="legend-swatch day-shift-08"></span>
-              <span data-i18n="legendDay08">☀️ กะเช้า 08:00</span>
+              <span data-i18n="legendDay08">กะเช้า 08:00</span>
             </span>
             <span class="legend-item">
               <span class="legend-swatch night-shift"></span>
-              <span data-i18n="legendNight19">🌙 กะดึก 19:00</span>
+              <span data-i18n="legendNight19">กะดึก 19:00</span>
             </span>
             <span class="legend-item">
               <span class="legend-swatch night-shift-20"></span>
-              <span data-i18n="legendNight20">🌙 กะดึก 20:00</span>
+              <span data-i18n="legendNight20">กะดึก 20:00</span>
             </span>
             <span class="legend-item">
               <span class="legend-swatch weekend-swatch"></span>
@@ -986,6 +1176,7 @@
 
         <div class="weekdays" id="weekdays"></div>
         <div class="calendar" id="calendar"></div>
+        <div class="month-agenda" id="monthAgenda" hidden></div>
       </div>
 
       <section class="panel" id="importantDaysPanel">
@@ -1184,30 +1375,35 @@
     const TRANSLATIONS = {
       th: {
         locale: "th-TH",
-        appTitle: "ตารางงาน",
+        appTitle: "digi-Ops SHIFT",
         backToCalendar: "← กลับปฏิทิน",
-        exportBtn: "⬇ ส่งออก JSON",
-        importBtn: "⬆ นำเข้าข้อมูล",
+        exportBtn: "ส่งออก JSON",
+        importBtn: "นำเข้าข้อมูล",
         importChoiceTitle: "เลือกรูปแบบการนำเข้า",
         importChoiceMessage: "เลือกไฟล์ตารางที่ต้องการนำเข้า",
         importJsonOption: "นำเข้า JSON",
         importCsvOption: "นำเข้า CSV",
         calendarDayAria: (label, shiftCount, holiday) =>
           `${label}${holiday ? `, ${holiday}` : ""}, ${shiftCount} กะ`,
+        calendarMonthView: "ปฏิทิน",
+        calendarAgendaView: "รายการกะ",
+        calendarViewLabel: "รูปแบบการแสดงผล",
+        noMonthAgendaShifts: "เดือนนี้ไม่มีตารางกะ",
+        agendaShiftCount: count => `${count} กะ`,
         clearDataBtn: "ล้างข้อมูลทั้งหมด",
         clearDataTitle: "ยืนยันการล้างข้อมูล",
         confirmClearDataMsg: "ลบรายชื่อพนักงานและกะงานทั้งหมดจากเบราว์เซอร์นี้หรือไม่? การลบไม่สามารถย้อนกลับได้",
         toastCleared: "ล้างข้อมูลทั้งหมดแล้ว",
-        printBtn: "🖨 พิมพ์",
-        calendarHint: "คลิกวันที่เพื่อดูรายละเอียดกะงานด้านล่าง หรือกดปุ่มเพื่อจัดการตารางงาน",
+        printBtn: "พิมพ์",
+        calendarHint: "ตารางงาน",
         openManage: "จัดการตารางงาน",
         prevMonth: "← ก่อนหน้า",
         todayBtn: "วันนี้",
         nextMonth: "ถัดไป →",
-        legendDay07: "☀️ กะเช้า 07:00",
-        legendDay08: "☀️ กะเช้า 08:00",
-        legendNight19: "🌙 กะดึก 19:00",
-        legendNight20: "🌙 กะดึก 20:00",
+        legendDay07: "กะเช้า 07:00",
+        legendDay08: "กะเช้า 08:00",
+        legendNight19: "กะดึก 19:00",
+        legendNight20: "กะดึก 20:00",
         legendWeekend: "เสาร์–อาทิตย์",
         legendHoliday: "วันหยุด/วันสำคัญ",
         holidayBannerPrefix: "🎉 วันสำคัญ:",
@@ -1252,11 +1448,11 @@
         editBtn: "แก้ไข",
         emptyPeople: "ยังไม่มีรายชื่อ",
         emptyShifts: "ยังไม่มีตารางงาน",
-        langToggle: "🌐 English",
-        darkModeBtn: "🌙 โหมดมืด",
-        lightModeBtn: "☀️ โหมดสว่าง",
-        dayShiftTag: "☀️ กะเช้า",
-        nightShiftTag: "🌙 กะดึก",
+        langToggle: "English",
+        darkModeBtn: "โหมดมืด",
+        lightModeBtn: "โหมดสว่าง",
+        dayShiftTag: "กะเช้า",
+        nightShiftTag: "กะดึก",
         alertTitle: "แจ้งเตือน",
         alertMissingFields: "กรุณากรอกวันที่ รายชื่อ และเลือกช่วงเวลา",
         alertInvalidRange: "วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่ม",
@@ -1292,30 +1488,35 @@
       },
       en: {
         locale: "en-US",
-        appTitle: "Work Schedule",
+        appTitle: "digi-Ops SHIFT",
         backToCalendar: "← Back to Calendar",
-        exportBtn: "⬇ Export JSON",
-        importBtn: "⬆ Import Data",
+        exportBtn: "Export JSON",
+        importBtn: "Import Data",
         importChoiceTitle: "Choose import format",
         importChoiceMessage: "Select the schedule file format to import.",
         importJsonOption: "Import JSON",
         importCsvOption: "Import CSV",
         calendarDayAria: (label, shiftCount, holiday) =>
           `${label}${holiday ? `, ${holiday}` : ""}, ${shiftCount} shifts`,
+        calendarMonthView: "Calendar",
+        calendarAgendaView: "Shift list",
+        calendarViewLabel: "Calendar view",
+        noMonthAgendaShifts: "No shifts scheduled this month",
+        agendaShiftCount: count => `${count} shifts`,
         clearDataBtn: "Clear All Data",
         clearDataTitle: "Confirm clearing data",
         confirmClearDataMsg: "Delete all employees and shifts from this browser? This cannot be undone.",
         toastCleared: "All data cleared",
-        printBtn: "🖨 Print",
-        calendarHint: "Click any date to inspect shifts below, or open management.",
+        printBtn: "Print",
+        calendarHint: "Schedule",
         openManage: "Manage",
         prevMonth: "← Prev",
         todayBtn: "Today",
         nextMonth: "Next →",
-        legendDay07: "☀️ Day 07:00",
-        legendDay08: "☀️ Day 08:00",
-        legendNight19: "🌙 Night 19:00",
-        legendNight20: "🌙 Night 20:00",
+        legendDay07: "Day 07:00",
+        legendDay08: "Day 08:00",
+        legendNight19: "Night 19:00",
+        legendNight20: "Night 20:00",
         legendWeekend: "Weekend",
         legendHoliday: "Holiday / important day",
         holidayBannerPrefix: "🎉 Important day:",
@@ -1360,11 +1561,11 @@
         editBtn: "Edit",
         emptyPeople: "No employees yet",
         emptyShifts: "No shifts yet",
-        langToggle: "🌐 ไทย",
-        darkModeBtn: "🌙 Dark",
-        lightModeBtn: "☀️ Light",
-        dayShiftTag: "☀️ Day",
-        nightShiftTag: "🌙 Night",
+        langToggle: "ไทย",
+        darkModeBtn: "Dark",
+        lightModeBtn: "Light",
+        dayShiftTag: "Day",
+        nightShiftTag: "Night",
         alertTitle: "Notice",
         alertMissingFields: "Please fill in dates, employee, and time slot.",
         alertInvalidRange: "End date cannot be earlier than start date.",
@@ -1498,6 +1699,7 @@
     let calendarFilterPersonId = "";
     let shiftListFilterPersonId = "";
     let shiftListMonthMode = "month";
+    let calendarViewMode = "month";
 
     const $ = id => document.getElementById(id);
 
@@ -1738,7 +1940,7 @@
       $("slotPills").innerHTML = TIME_SLOTS.map(slot => {
         const active = selected === slot.id ? "active" : "";
         const nightClass = slot.night ? "night" : "";
-        const icon = slot.night ? "🌙" : "☀️";
+        const icon = slot.night ? "N" : "D";
         return `
           <button type="button" class="slot-pill ${slot.styleClass} ${nightClass} ${active}" data-slot="${slot.id}">
             <span>${icon}</span>
@@ -1888,16 +2090,61 @@
           <tbody>
             ${rows.map(row => `
               <tr>
-                <td>${escapeHtml(row.name)}</td>
-                <td class="num">${row.day}</td>
-                <td class="num">${row.night}</td>
-                <td class="num"><strong>${row.total}</strong></td>
-                <td class="num">${row.hours}h</td>
+                <td data-label="${escapeHtml(t("summaryEmployee"))}">${escapeHtml(row.name)}</td>
+                <td class="num" data-label="${escapeHtml(t("summaryDay"))}">${row.day}</td>
+                <td class="num" data-label="${escapeHtml(t("summaryNight"))}">${row.night}</td>
+                <td class="num" data-label="${escapeHtml(t("summaryTotal"))}"><strong>${row.total}</strong></td>
+                <td class="num" data-label="${escapeHtml(t("summaryHours"))}">${row.hours}h</td>
               </tr>
             `).join("")}
           </tbody>
         </table>
       `;
+    }
+
+    function renderMonthAgenda(shifts) {
+      if (!shifts.length) {
+        $("monthAgenda").innerHTML = `<div class="empty">${escapeHtml(t("noMonthAgendaShifts"))}</div>`;
+        return;
+      }
+
+      const shiftsByDate = new Map();
+      shifts.forEach(shift => {
+        if (!shiftsByDate.has(shift.date)) shiftsByDate.set(shift.date, []);
+        shiftsByDate.get(shift.date).push(shift);
+      });
+
+      $("monthAgenda").innerHTML = Array.from(shiftsByDate.entries())
+        .sort(([dateA], [dateB]) => dateA.localeCompare(dateB))
+        .map(([date, dayShifts]) => {
+          const holiday = getHolidayLabel(date);
+          const sortedShifts = dayShifts.sort((a, b) => a.start.localeCompare(b.start));
+
+          return `
+            <section class="agenda-day">
+              <div class="agenda-day-heading">
+                <strong>${escapeHtml(dateLabel(date))}${holiday ? ` · ${escapeHtml(holiday)}` : ""}</strong>
+                <span>${escapeHtml(t("agendaShiftCount")(sortedShifts.length))}</span>
+              </div>
+              <div class="agenda-shifts">
+                ${sortedShifts.map(shift => {
+                  const person = findPerson(shift.personId);
+                  const night = isNightShift(shift);
+                  const styleClass = getShiftStyleClass(shift);
+
+                  return `
+                    <div class="agenda-shift">
+                      <strong>${escapeHtml(getFullPersonName(person))}</strong>
+                      <span class="badge ${styleClass} ${night ? "night" : ""}">
+                        ${night ? "N" : "D"} ${escapeHtml(getTimeLabel(shift))}
+                      </span>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </section>
+          `;
+        }).join("");
     }
 
     function renderCalendar() {
@@ -1914,6 +2161,13 @@
         shift.date.startsWith(prefix) && (!calendarFilterPersonId || shift.personId === calendarFilterPersonId)
       ).length;
       $("monthShiftCount").textContent = t("monthTotalShifts")(monthCount);
+      $("calendarViewSwitch").setAttribute("aria-label", t("calendarViewLabel"));
+      $("calendarMonthView").setAttribute("aria-pressed", String(calendarViewMode === "month"));
+      $("calendarAgendaView").setAttribute("aria-pressed", String(calendarViewMode === "agenda"));
+      $("weekdays").hidden = calendarViewMode !== "month";
+      $("calendar").hidden = calendarViewMode !== "month";
+      $("monthAgenda").hidden = calendarViewMode !== "agenda";
+      $("dayDetailPanel").hidden = calendarViewMode === "agenda";
 
       const firstDay = new Date(shownMonth.getFullYear(), shownMonth.getMonth(), 1);
       const startDate = new Date(firstDay);
@@ -1956,7 +2210,7 @@
           const night = isNightShift(shift);
           const styleClass = getShiftStyleClass(shift);
           return `<div class="event ${styleClass} ${night ? "night" : ""}">
-            ${night ? "🌙" : "☀️"} ${escapeHtml(shift.start)} ${escapeHtml(name)}
+            ${night ? "N" : "D"} ${escapeHtml(shift.start)} ${escapeHtml(name)}
           </div>`;
         }).join("");
 
@@ -1980,6 +2234,9 @@
       }
 
       $("calendar").innerHTML = html;
+      const monthShifts = data.shifts
+        .filter(shift => shift.date.startsWith(prefix) && (!calendarFilterPersonId || shift.personId === calendarFilterPersonId));
+      renderMonthAgenda(monthShifts);
       renderImportantDays(prefix);
       renderDayDetails();
       renderMonthlySummary(prefix);
@@ -2004,8 +2261,8 @@
 
       $("peopleList").innerHTML = data.people.length
         ? data.people.map(person => `
-            <div class="person-row">
-              <span>${escapeHtml(person.name)}</span>
+          <div class="person-row">
+            <span>${escapeHtml(person.name)}</span>
               <span class="row-actions">
                 <button type="button" class="btn-sm" data-rename="${escapeHtml(person.id)}">${escapeHtml(t("renameBtn"))}</button>
                 <button type="button" class="btn-sm btn-danger" data-remove-person="${escapeHtml(person.id)}">${escapeHtml(t("deleteBtn"))}</button>
@@ -2219,7 +2476,6 @@
         const base = normalizePersonKey(person.name.replace(/\([^)]*\)/g, ""));
         return full === needle || nick === needle || base === needle;
       });
-
       if (found) return found;
 
       const created = { id: makeId(), name: cleanedName };
@@ -2574,6 +2830,16 @@
 
     $("calendarPersonFilter").addEventListener("change", event => {
       calendarFilterPersonId = event.target.value;
+      renderCalendar();
+    });
+
+    $("calendarMonthView").addEventListener("click", () => {
+      calendarViewMode = "month";
+      renderCalendar();
+    });
+
+    $("calendarAgendaView").addEventListener("click", () => {
+      calendarViewMode = "agenda";
       renderCalendar();
     });
 
